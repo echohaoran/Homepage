@@ -1,9 +1,9 @@
 # Memory
 
 - The previous imported artifact was already absent when the rebuild began; leftover build cache files were relocated out of this workspace to `/Users/echowang/git/terminal-blog-previous-artifacts`.
-- The workspace now holds an Astro terminal blog. Articles use the `posts` content collection under `src/content/posts/`, with generated post pages and RSS.
+- The workspace now holds an Astro terminal blog. Articles use the `posts` content collection from a temporary sparse checkout of `my-blog`, with generated post pages and RSS.
 - Homepage navigation now follows a virtual filesystem: root → `文章` or `归档` → date folders, with `cat` previews; `./RSS` opens the feed and `cat 关于我` opens a native dialog.
-- Migrated the original `/Users/echowang/git/my-blog` content: 600 Markdown posts, 117 local post images, and original remote image references. The target's Astro schema supports the original `published` / `updated` frontmatter fields alongside the new aliases.
+- The source `/Users/echowang/git/my-blog` contains 600 Markdown posts, 117 local post images, and original remote image references. The target's Astro schema supports the original `published` / `updated` frontmatter fields alongside the new aliases.
 - The root page now starts at a client-side simulated Linux welcome screen. Double-press Enter, click “进入”, or click the page to continue; it stores that state in sessionStorage and is presentation-only, not real access control.
 - Image workflow follows the source blog's R2 convention: `https://images.echohaoran.top/my-blog/`. The 117 migrated local images use `my-blog/posts/` keys; `npm run images:upload` uploads source files from `public/images` using R2 S3 API credentials in `.env` and skips matching SHA-256 metadata.
 - Terminal `ls` now presents each migrated post's original Markdown filename, which is the canonical and unique argument for `cat`.
@@ -16,7 +16,8 @@
 - `docs/README.md` includes a browser-captured homepage screenshot at `docs/assets/terminal-home.png`.
 - Header includes external service links for Bitwarden, Obsidian, and Gitee.
 - Repository license: MIT, copyright 2026 Echo HaoRan (`/LICENSE`).
-- Content deployment uses build-time cloning of `echohaoran/my-blog` (`src/content/posts`). A `repository_dispatch` workflow commits an empty rebuild marker on `main` so connected Cloudflare Pages redeploys. Required secrets are documented in `docs/README.md`.
+- Content development and deployment use build-time cloning of `echohaoran/my-blog` (`src/content/posts`). This repository contains no post copies. A `repository_dispatch` workflow commits an empty rebuild marker on `main` so connected Cloudflare Pages redeploys. Required secrets are documented in `docs/README.md`.
+- `echohaoran.top` is bound to the deployed terminal blog. Browser verification after binding confirmed the welcome screen, terminal entry, and 600 source-backed articles.
 - Cloudflare build avoids committing a macOS-specific npm lockfile because it omitted Linux Rollup optional dependencies.
 - Terminal user identity is `echo@space`.
 - Terminal Tab completion now cycles all context-aware candidates; Shift+Tab reverses and typing resets the completion state.

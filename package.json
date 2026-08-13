@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "scripts": {
-    "dev": "astro dev",
+    "dev": "node scripts/prepare-content.mjs && CONTENT_POSTS_DIR=.content-source/src/content/posts astro dev",
     "build": "node scripts/build-with-content.mjs",
     "build:local": "astro build",
     "preview": "astro preview",

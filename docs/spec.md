@@ -9,7 +9,7 @@ Build an Astro-powered terminal blog whose homepage behaves like a small Bash fi
 - `cd 归档`, then `cd YYYY-MM`, exposes date-grouped posts with the same preview command.
 - `./RSS` opens the generated RSS feed; `cat 关于我` opens an internal modal.
 - Support `pwd`, `cd ..`, `clear`, `help`, history, and tab completion.
-- Migrate the original blog's Markdown posts and associated local assets. `cat` must embed the fully rendered Astro article, including Markdown formatting and images.
+- Render Markdown posts and associated local assets directly from `echohaoran/my-blog`. `cat` must embed the fully rendered Astro article, including Markdown formatting and images.
 - Before entering the homepage, simulate a Linux boot and welcome sequence. Show the blog and author introduction; double-press Enter, click “进入”, or click the welcome screen to continue for the browser session.
 - Store article images in Cloudflare R2 and reference the public custom domain from Markdown. Provide a repeatable, checksum-aware upload workflow without placing R2 credentials in source control.
 - Preserve original Markdown filenames in terminal listings so every migrated article has a unique `cat` target, including Chinese titles.
@@ -24,4 +24,4 @@ Build an Astro-powered terminal blog whose homepage behaves like a small Bash fi
 - The complete `ECHO—SPACE` header links to `https://blog.echohaoran.top` for the visual blog.
 - Header service buttons open Bitwarden, Obsidian, and Gitee in a new tab.
 - The interactive terminal identity and prompt are `echo@space`.
-- Production builds must clone `echohaoran/my-blog` and render its `src/content/posts`; a push in that source repository triggers a Pages rebuild through GitHub repository dispatch.
+- Development and production builds must clone `echohaoran/my-blog` and render its `src/content/posts`; this repository must not retain copied post Markdown. A push in that source repository triggers a Pages rebuild through GitHub repository dispatch.

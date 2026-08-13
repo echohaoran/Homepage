@@ -34,7 +34,9 @@ Added a root `LICENSE` using the MIT License (copyright 2026 Echo HaoRan).
 
 The terminal identity is `echo@space` across the prompt, rendered command history, welcome copy, article metadata, and README.
 
-Configured source-content automation: `npm run build` performs a sparse checkout of only `echohaoran/my-blog/src/content/posts` into a temporary ignored directory and builds from it. `repository_dispatch` events make an empty `main` commit to trigger Cloudflare Pages. The source workflow needs a `TERMINAL_BLOG_DISPATCH_TOKEN` secret; Cloudflare only needs `MY_BLOG_READ_TOKEN` when the source repo is private.
+Configured source-content automation: `npm run dev` and `npm run build` both perform a sparse checkout of only `echohaoran/my-blog/src/content/posts` into a temporary ignored directory and render from it. No post copies remain in this repository. `repository_dispatch` events make an empty `main` commit to trigger Cloudflare Pages. The source workflow needs a `TERMINAL_BLOG_DISPATCH_TOKEN` secret; Cloudflare only needs `MY_BLOG_READ_TOKEN` when the source repo is private.
+
+Verified `https://echohaoran.top` after its root-domain binding: its welcome screen reported 600 indexed Markdown posts, terminal entry worked, and `ls` inside `文章` displayed the source titles including `Suno宣布为AI歌曲加水印`.
 
 Cloudflare Pages uses `npm install` without a committed platform-specific lockfile, ensuring the correct Linux Rollup optional binary is installed.
 
@@ -47,7 +49,7 @@ Migrated 600 original Markdown posts (plus the existing starter post) and 117 lo
 - `src/components/Terminal.astro` — terminal filesystem command interpreter
 - `src/components/BootLogin.astro` — boot messages, welcome content, and entry interactions
 - `src/pages/index.astro` — terminal blog home
-- `src/content/posts/` — Markdown article collection
+- `.content-source/src/content/posts/` — temporary, ignored checkout of the Markdown article collection
 - `public/images/posts/` — copied local article media
 - `scripts/upload-r2-images.mjs` — idempotent Cloudflare R2 uploader
 - `.env.example` — required R2 environment variables (without secrets)
