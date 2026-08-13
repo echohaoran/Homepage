@@ -15,6 +15,14 @@ npm run dev
 
 Build a production version with `npm run build`.
 
+## Content source and automatic deployment
+
+Production builds use sparse Git checkout to download only `src/content/posts/` from [`echohaoran/my-blog`](https://github.com/echohaoran/my-blog), then render those Markdown files. The local fallback remains `src/content/posts/`, so `npm run dev` works without a clone. If `my-blog` is private, add `MY_BLOG_READ_TOKEN` as a Cloudflare Pages environment variable; it needs read-only access to that repository.
+
+When `my-blog` changes, its GitHub Actions workflow sends a repository-dispatch event to this repository. The resulting empty commit triggers Cloudflare Pages through the connected `main` branch. Configure `TERMINAL_BLOG_DISPATCH_TOKEN` in `my-blog` as a fine-grained GitHub token with **Contents: Read and write** on `echohaoran/Terminal-Blog`.
+
+Cloudflare Pages settings: production branch `main`, build command `npm run build`, output directory `dist`. Add `MY_BLOG_READ_TOKEN` in **Settings → Environment variables** only when needed; never commit it.
+
 On first visit, the homepage presents a simulated Linux boot/welcome sequence. Double-press Enter, click “进入”, or click anywhere on the page to open the terminal blog for the current browser session. This is a visual interaction, not server-side authentication.
 
 Articles live in `src/content/posts/` as Markdown. The current collection was migrated from the original blog and supports its `published`, `updated`, `category`, `image`, `tags`, and `draft` frontmatter.

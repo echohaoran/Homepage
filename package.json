@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/build-with-content.mjs",
+    "build:local": "astro build",
     "preview": "astro preview",
     "images:upload": "node scripts/upload-r2-images.mjs public/images my-blog"
   },
