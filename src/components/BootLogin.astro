@@ -1,0 +1,15 @@
+<main class="boot-screen" id="boot-screen" aria-label="EchoSpace welcome terminal" tabindex="0">
+  <section class="boot-copy"><p>EchoSpace GNU/Linux 2026.08 · kernel 6.15.0-echo</p><p>[  OK  ] Mounted /blog/archive</p><p>[  OK  ] Indexed 600 Markdown posts</p><p>[  OK  ] Started EchoSpace terminal service</p></section>
+  <section class="welcome-card" aria-labelledby="welcome-title"><p class="eyebrow">ECHOSPACE / PERSONAL KNOWLEDGE BASE</p><h1 id="welcome-title">欢迎来到 EchoSpace</h1><p>一个以终端为入口的技术博客：记录 Linux 与运维自动化、容器编排、可观测性，以及 AI Agent 的实战与思考。</p><p>我是 <strong>Echo HaoRan</strong>，SRE 运维工程师，也是一名持续实践 AI Agent 的学习者。愿每一次排障、部署与阅读，都能留下可复用的答案。</p></section>
+  <button class="enter-button" id="enter-blog" type="button">进入 <span aria-hidden="true">→</span></button>
+  <p class="enter-hint">双击 Enter 键、点击“进入”，或点击页面任意位置继续</p>
+</main>
+<script>
+  const screen = document.querySelector('#boot-screen');
+  const enter = () => { sessionStorage.setItem('echospace-entered', 'true'); location.reload(); };
+  document.querySelector('#enter-blog')?.addEventListener('click', event => { event.stopPropagation(); enter(); });
+  screen?.addEventListener('click', enter);
+  let lastEnterAt = 0;
+  screen?.addEventListener('keydown', event => { if (event.key !== 'Enter') return; const now = Date.now(); if (now - lastEnterAt < 500) enter(); lastEnterAt = now; });
+  screen?.focus();
+</script>

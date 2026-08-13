@@ -1,0 +1,16 @@
+{
+  "name": "echo-terminal-blog",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "images:upload": "node scripts/upload-r2-images.mjs public/images my-blog"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.12",
+    "@aws-sdk/client-s3": "^3.800.0",
+    "astro": "^5.0.0"
+  }
+}

@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Terminal from '../components/Terminal.astro';
+import BootLogin from '../components/BootLogin.astro';
+const postDate = (post) => post.data.publishedAt ?? post.data.published ?? new Date(0);
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort((a, b) => postDate(b).valueOf() - postDate(a).valueOf());
+---
+<BaseLayout title="EchoSpace — welcome">
+  <div id="welcome-gate"><BootLogin /></div>
+  <div id="blog-shell" hidden><Terminal {posts} /></div>
+  <script>
+    if (sessionStorage.getItem('echospace-entered') === 'true') {
+      document.querySelector('#welcome-gate').hidden = true;
+      document.querySelector('#blog-shell').hidden = false;
+      document.title = 'EchoSpace — terminal blog';
+    }
+  </script>
+</BaseLayout>

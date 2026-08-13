@@ -1,0 +1,57 @@
+# Handoff
+
+## Status
+
+Implemented a Bash-style filesystem interface for the Astro Markdown blog.
+
+Added a Linux-style boot/welcome landing screen. It introduces EchoSpace and Echo HaoRan, then unlocks the terminal homepage after a double-Enter, “进入” click, or click anywhere on the welcome screen. The simulated session uses `sessionStorage`.
+
+Migrated local image references now point to the existing R2 public domain at `https://images.echohaoran.top/my-blog/posts/...`. Added a checksum-aware S3-compatible R2 upload command for `public/images/`.
+
+Terminal article listings use original Markdown filenames rather than ASCII-slugged titles, avoiding collisions among Chinese article names.
+
+Items emitted by `ls` are interactive buttons: users can click folders, articles, RSS, or 关于我 instead of typing the equivalent command.
+
+Long article listings now show 10 titles per page; the clickable `-- 更多 --` control runs `more` to load the next ten.
+
+Article titles now render one per line. The final list row exposes previous and next page controls.
+
+Tab completion now cycles matching candidates on repeated Tab, with Shift+Tab for reverse cycling, similar to fish.
+
+The footer command hint is now fully clickable. `ls`, `pwd`, `clear`, `help`, and `RSS` execute immediately; `cd` and `cat` prefill the prompt for the next selection.
+
+Every command now scrolls the active prompt into view, including after `clear`.
+
+The header is now a responsive `ECHO—SPACE` wordmark rather than unreliable pixel/block glyphs. The interface palette and type stack use GitHub Dark conventions.
+
+Project documentation (`README.md`, `spec.md`, `handoff.md`, and `memory.md`) has been consolidated in `docs/`.
+
+The entire ECHO—SPACE header is now a keyboard-accessible link to the visual blog at `https://blog.echohaoran.top`.
+
+Captured a browser-verified homepage screenshot at `docs/assets/terminal-home.png` and embedded it in `docs/README.md`.
+
+Migrated 600 original Markdown posts (plus the existing starter post) and 117 locally hosted post images. Remote image URLs remain intact, as in the source posts.
+
+## Files
+
+- `src/components/Terminal.astro` — terminal filesystem command interpreter
+- `src/components/BootLogin.astro` — boot messages, welcome content, and entry interactions
+- `src/pages/index.astro` — terminal blog home
+- `src/content/posts/` — Markdown article collection
+- `public/images/posts/` — copied local article media
+- `scripts/upload-r2-images.mjs` — idempotent Cloudflare R2 uploader
+- `.env.example` — required R2 environment variables (without secrets)
+- `src/pages/posts/[...slug].astro` — generated article pages
+- `src/pages/rss.xml.js` — RSS feed
+
+## Verification
+
+`npm run build` completed successfully, generating 601 article pages plus the homepage and RSS feed. `cat` retrieves the article page and injects its fully rendered `[data-post-content]` markup into the terminal.
+
+The final build after adding the login screen completed successfully (602 generated pages).
+
+The final build after switching local media URLs to R2 completed successfully. Upload was not executed because R2 credentials were not supplied.
+
+## Smoke test
+
+Ran browser smoke tests for welcome entry, root `ls`, article and archive navigation, full `cat` rendering, and the about dialog. Corrected the discovered `/styles/global.css` development 404 by importing the stylesheet through Astro's module pipeline.

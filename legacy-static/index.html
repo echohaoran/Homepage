@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A terminal-style portfolio." />
+    <title>echo@studio — terminal portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="terminal" id="terminal" aria-label="Interactive terminal portfolio">
+      <section id="output" aria-live="polite">
+        <div class="hero">
+<pre class="logo" aria-label="Echo studio logo">███████╗ ██████╗██╗  ██╗ ██████╗
+██╔════╝██╔════╝██║  ██║██╔═══██╗
+█████╗  ██║     ███████║██║   ██║
+██╔══╝  ██║     ██╔══██║██║   ██║
+███████╗╚██████╗██║  ██║╚██████╔╝
+╚══════╝ ╚═════╝╚═╝  ╚═╝ ╚═════╝ </pre>
+          <p>Welcome to <span class="accent">echo@studio</span> — a small place for considered work on the web.</p>
+          <p>Type <button class="inline-command" data-command="help">help</button> to see available commands.</p>
+          <p class="notice"><span>●</span> System online. Build quietly. Ship carefully.</p>
+        </div>
+
+        <div class="command-menu">
+          <h2>Available commands</h2>
+          <div class="menu-grid">
+            <div>
+              <button class="command-link" data-command="about">[about] <small>or a</small></button>
+              <button class="command-link" data-command="skills">[skills] <small>or s</small></button>
+              <button class="command-link" data-command="work">[work] <small>or w</small></button>
+              <button class="command-link" data-command="notes">[notes] <small>or n</small></button>
+            </div>
+            <div>
+              <button class="command-link" data-command="contact">[contact] <small>or c</small></button>
+              <button class="command-link" data-command="theme">[theme]</button>
+              <button class="command-link" data-command="date">[date]</button>
+              <button class="command-link" data-command="clear">[clear]</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <form class="prompt" id="command-form">
+        <label for="command"><strong>echo@studio</strong><b>:~$</b></label>
+        <input id="command" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus aria-label="Enter a terminal command" />
+      </form>
+      <p class="hint">↑↓ history · tab autocomplete · click a command above</p>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
