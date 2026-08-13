@@ -32,7 +32,7 @@ Added terminal-style header buttons for Bitwarden, Obsidian, and Gitee. Each ope
 
 Added a root `LICENSE` using the MIT License (copyright 2026 Echo HaoRan).
 
-Renamed the terminal identity from `echo@studio` to `echo@space` across the prompt, rendered command history, welcome copy, article metadata, and README.
+The terminal identity is `echo@space` across the prompt, rendered command history, welcome copy, article metadata, and README.
 
 Configured source-content automation: `npm run build` performs a sparse checkout of only `echohaoran/my-blog/src/content/posts` into a temporary ignored directory and builds from it. `repository_dispatch` events make an empty `main` commit to trigger Cloudflare Pages. The source workflow needs a `TERMINAL_BLOG_DISPATCH_TOKEN` secret; Cloudflare only needs `MY_BLOG_READ_TOKEN` when the source repo is private.
 
