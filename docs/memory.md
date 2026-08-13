@@ -15,6 +15,7 @@
 - The ECHO—SPACE wordmark links to `https://blog.echohaoran.top`.
 - `docs/README.md` includes a browser-captured homepage screenshot at `docs/assets/terminal-home.png`.
 - Header includes external service links for Bitwarden, Obsidian, and Gitee.
+- Repository license: MIT, copyright 2026 Echo HaoRan (`/LICENSE`).
 - Terminal Tab completion now cycles all context-aware candidates; Shift+Tab reverses and typing resets the completion state.
 - The command hint footer is a clickable quick-action bar: no-argument commands execute, while `cd` and `cat` prepare the prompt for guided entry.
 - Terminal output appends now scroll the active prompt into view; `clear` does the same after removing output.

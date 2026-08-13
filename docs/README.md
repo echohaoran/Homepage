@@ -32,3 +32,7 @@ The upload is idempotent: it stores a SHA-256 checksum in R2 object metadata and
 ## Commands
 
 At the root run `ls`, then use `cd 文章` or `cd 归档`. `ls` lists posts or date folders; use `cat <filename>` to render the full Markdown article inline, including images and formatting. Other supported commands are `cd ..`, `pwd`, `clear`, `help`, `cat 关于我`, and `./RSS`.
+
+## License
+
+This project is released under the [MIT License](../LICENSE).
