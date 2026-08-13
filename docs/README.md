@@ -21,7 +21,7 @@ Production builds use sparse Git checkout to download only `src/content/posts/` 
 
 When `my-blog` changes, its GitHub Actions workflow sends a repository-dispatch event to this repository. The resulting empty commit triggers Cloudflare Pages through the connected `main` branch. Configure `TERMINAL_BLOG_DISPATCH_TOKEN` in `my-blog` as a fine-grained GitHub token with **Contents: Read and write** on `echohaoran/Terminal-Blog`.
 
-Cloudflare Pages settings: production branch `main`, build command `npm run build`, output directory `dist`. Add `MY_BLOG_READ_TOKEN` in **Settings → Environment variables** only when needed; never commit it.
+Cloudflare Pages settings: production branch `main`, build command `npm run build`, output directory `dist`. Add `MY_BLOG_READ_TOKEN` in **Settings → Environment variables** only when needed; never commit it. The project intentionally omits a platform-specific lockfile so Cloudflare installs the compatible Linux Rollup binary.
 
 On first visit, the homepage presents a simulated Linux boot/welcome sequence. Double-press Enter, click “进入”, or click anywhere on the page to open the terminal blog for the current browser session. This is a visual interaction, not server-side authentication.
 

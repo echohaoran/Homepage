@@ -34,6 +34,8 @@ Added a root `LICENSE` using the MIT License (copyright 2026 Echo HaoRan).
 
 Configured source-content automation: `npm run build` performs a sparse checkout of only `echohaoran/my-blog/src/content/posts` into a temporary ignored directory and builds from it. `repository_dispatch` events make an empty `main` commit to trigger Cloudflare Pages. The source workflow needs a `TERMINAL_BLOG_DISPATCH_TOKEN` secret; Cloudflare only needs `MY_BLOG_READ_TOKEN` when the source repo is private.
 
+Cloudflare Pages uses `npm install` without a committed platform-specific lockfile, ensuring the correct Linux Rollup optional binary is installed.
+
 Captured a browser-verified homepage screenshot at `docs/assets/terminal-home.png` and embedded it in `docs/README.md`.
 
 Migrated 600 original Markdown posts (plus the existing starter post) and 117 locally hosted post images. Remote image URLs remain intact, as in the source posts.
