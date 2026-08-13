@@ -1,4 +1,4 @@
-# echo@studio terminal blog
+# echo@space terminal blog
 
 A terminal-inspired Astro blog, using original identity and content. Articles are managed as Markdown files under `src/content/posts/`.
 

@@ -23,4 +23,5 @@ Build an Astro-powered terminal blog whose homepage behaves like a small Bash fi
 - Documentation is maintained under `docs/` only.
 - The complete `ECHO—SPACE` header links to `https://blog.echohaoran.top` for the visual blog.
 - Header service buttons open Bitwarden, Obsidian, and Gitee in a new tab.
+- The interactive terminal identity and prompt are `echo@space`.
 - Production builds must clone `echohaoran/my-blog` and render its `src/content/posts`; a push in that source repository triggers a Pages rebuild through GitHub repository dispatch.

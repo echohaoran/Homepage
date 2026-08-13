@@ -9,9 +9,9 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const publishedAt = post.data.publishedAt ?? post.data.published ?? new Date(0);
 ---
-<BaseLayout title={`${post.data.title} — echo@studio`} description={post.data.description}>
+<BaseLayout title={`${post.data.title} — echo@space`} description={post.data.description}>
   <main class="article-shell">
-    <a class="back" href="/">← echo@studio</a>
+    <a class="back" href="/">← echo@space</a>
     <article data-post-content>
       <p class="eyebrow">{publishedAt.toLocaleDateString('en-CA')} · {post.data.tags.map(t => `#${t}`).join(' ')}</p>
       <h1>{post.data.title}</h1>
