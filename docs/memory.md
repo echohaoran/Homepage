@@ -18,6 +18,7 @@
 - Repository license: MIT, copyright 2026 Echo HaoRan (`/LICENSE`).
 - Content development and deployment use build-time cloning of `echohaoran/my-blog` (`src/content/posts`). This repository contains no post copies. A `repository_dispatch` workflow commits an empty rebuild marker on `main` so connected Cloudflare Pages redeploys. Required secrets are documented in `docs/README.md`.
 - `echohaoran.top` is bound to the deployed terminal blog. Browser verification after binding confirmed the welcome screen, terminal entry, and 600 source-backed articles.
+- The homepage includes a one-line-per-title list of the 10 most recent source articles below the system-status line; its items use the same full `cat` preview as the article directory.
 - Cloudflare build avoids committing a macOS-specific npm lockfile because it omitted Linux Rollup optional dependencies.
 - Terminal user identity is `echo@space`.
 - Terminal Tab completion now cycles all context-aware candidates; Shift+Tab reverses and typing resets the completion state.
