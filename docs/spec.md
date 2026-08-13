@@ -22,3 +22,4 @@ Build an Astro-powered terminal blog whose homepage behaves like a small Bash fi
 - Homepage branding must read `ECHO-SPACE` as a stable text mark (not pixel glyph art), with GitHub Dark colors and a GitHub-style system monospace stack.
 - Documentation is maintained under `docs/` only.
 - The complete `ECHO—SPACE` header links to `https://blog.echohaoran.top` for the visual blog.
+- Header service buttons open Bitwarden, Obsidian, and Gitee in a new tab.

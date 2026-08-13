@@ -28,6 +28,8 @@ Project documentation (`README.md`, `spec.md`, `handoff.md`, and `memory.md`) ha
 
 The entire ECHO—SPACE header is now a keyboard-accessible link to the visual blog at `https://blog.echohaoran.top`.
 
+Added terminal-style header buttons for Bitwarden, Obsidian, and Gitee. Each opens its service in a new tab.
+
 Captured a browser-verified homepage screenshot at `docs/assets/terminal-home.png` and embedded it in `docs/README.md`.
 
 Migrated 600 original Markdown posts (plus the existing starter post) and 117 locally hosted post images. Remote image URLs remain intact, as in the source posts.
