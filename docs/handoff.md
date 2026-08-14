@@ -46,6 +46,8 @@ Cloudflare Pages uses `npm install` without a committed platform-specific lockfi
 
 Cloudflare Workers Git builds must deploy the already generated `dist` directory with `npx wrangler deploy --assets ./dist --name terminal-blog --compatibility-date 2026-08-14`. Do not use the auto-detected Astro deploy command: it runs a second local-content build after `npm run build` and produces an empty article collection.
 
+Production verification on 2026-08-14 passed after this fix: `echohaoran.top` shows the 10 recent article titles, the `./searXNG` link, and `cd 文章` → `ls` renders source-backed articles with `下一页 → (10/600)`.
+
 Captured a browser-verified homepage screenshot at `docs/assets/terminal-home.png` and embedded it in `docs/README.md`.
 
 Migrated 600 original Markdown posts (plus the existing starter post) and 117 locally hosted post images. Remote image URLs remain intact, as in the source posts.

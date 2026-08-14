@@ -22,6 +22,7 @@
 - The homepage includes a one-line-per-title list of the 10 most recent source articles below the system-status line; its items use the same full `cat` preview as the article directory.
 - Cloudflare build avoids committing a macOS-specific npm lockfile because it omitted Linux Rollup optional dependencies.
 - Cloudflare's Git build uses `npm run build`, then directly publishes `dist` with `npx wrangler deploy --assets ./dist --name terminal-blog --compatibility-date 2026-08-14`; an auto-detected second `astro build` would omit the temporary source checkout and empty the article collection.
+- Production verification on 2026-08-14 confirmed the deployed blog contains all 600 `my-blog` posts: recent posts render on the homepage and the `文章` listing paginates as `10/600`.
 - Terminal user identity is `echo@space`.
 - Terminal Tab completion now cycles all context-aware candidates; Shift+Tab reverses and typing resets the completion state.
 - The command hint footer is a clickable quick-action bar: no-argument commands execute, while `cd` and `cat` prepare the prompt for guided entry.
