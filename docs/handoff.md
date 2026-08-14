@@ -44,6 +44,8 @@ Verified `https://echohaoran.top` after its root-domain binding: its welcome scr
 
 Cloudflare Pages uses `npm install` without a committed platform-specific lockfile, ensuring the correct Linux Rollup optional binary is installed.
 
+Cloudflare Workers Git builds must deploy the already generated `dist` directory with `npx wrangler deploy --assets ./dist --name terminal-blog`. Do not use the auto-detected Astro deploy command: it runs a second local-content build after `npm run build` and produces an empty article collection.
+
 Captured a browser-verified homepage screenshot at `docs/assets/terminal-home.png` and embedded it in `docs/README.md`.
 
 Migrated 600 original Markdown posts (plus the existing starter post) and 117 locally hosted post images. Remote image URLs remain intact, as in the source posts.
