@@ -15,6 +15,7 @@
 - The ECHO—SPACE wordmark links to `https://blog.echohaoran.top`.
 - `docs/README.md` includes a browser-captured homepage screenshot at `docs/assets/terminal-home.png`.
 - Header includes external service links for Bitwarden, Obsidian, and Gitee.
+- Header also includes a `./searXNG` link to `https://search.echohaoran.top`.
 - Repository license: MIT, copyright 2026 Echo HaoRan (`/LICENSE`).
 - Content development and deployment use build-time cloning of `echohaoran/my-blog` (`src/content/posts`). This repository contains no post copies. A `repository_dispatch` workflow commits an empty rebuild marker on `main` so connected Cloudflare Pages redeploys. Required secrets are documented in `docs/README.md`.
 - `echohaoran.top` is bound to the deployed terminal blog. Browser verification after binding confirmed the welcome screen, terminal entry, and 600 source-backed articles.

@@ -30,6 +30,8 @@ The entire ECHO—SPACE header is now a keyboard-accessible link to the visual b
 
 Added terminal-style header buttons for Bitwarden, Obsidian, and Gitee. Each opens its service in a new tab.
 
+Added the `./searXNG` header button, opening `https://search.echohaoran.top` in a new tab.
+
 Added a root `LICENSE` using the MIT License (copyright 2026 Echo HaoRan).
 
 The terminal identity is `echo@space` across the prompt, rendered command history, welcome copy, article metadata, and README.

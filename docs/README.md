@@ -27,6 +27,8 @@ On first visit, the homepage presents a simulated Linux boot/welcome sequence. D
 
 After entering, the homepage shows the 10 most recent article titles below the system-status message. Each title is a single-line button that opens the same fully rendered inline preview as `cat`.
 
+The header also links to Bitwarden, Obsidian, Gitee, and the `./searXNG` search service.
+
 Articles live in `my-blog/src/content/posts/` as Markdown. The collection supports `published`, `updated`, `category`, `image`, `tags`, and `draft` frontmatter.
 
 ## Images / Cloudflare R2
