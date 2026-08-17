@@ -10,10 +10,11 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort((a,
   <div id="welcome-gate"><BootLogin /></div>
   <div id="blog-shell" hidden><Terminal {posts} /></div>
   <script>
-    if (sessionStorage.getItem('echospace-entered') === 'true') {
+    document.addEventListener('echospace:boot-ready', () => {
+      if (sessionStorage.getItem('echospace-entered') !== 'true') return;
       document.querySelector('#welcome-gate').hidden = true;
       document.querySelector('#blog-shell').hidden = false;
       document.title = 'EchoSpace — terminal blog';
-    }
+    });
   </script>
 </BaseLayout>

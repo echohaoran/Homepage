@@ -1,15 +1,60 @@
-<main class="boot-screen" id="boot-screen" aria-label="EchoSpace welcome terminal" tabindex="0">
-  <section class="boot-copy"><p>EchoSpace GNU/Linux 2026.08 · kernel 6.15.0-echo</p><p>[  OK  ] Mounted /blog/archive</p><p>[  OK  ] Indexed 600 Markdown posts</p><p>[  OK  ] Started EchoSpace terminal service</p></section>
-  <section class="welcome-card" aria-labelledby="welcome-title"><p class="eyebrow">ECHOSPACE / PERSONAL KNOWLEDGE BASE</p><h1 id="welcome-title">欢迎来到 EchoSpace</h1><p>一个以终端为入口的技术博客：记录 Linux 与运维自动化、容器编排、可观测性，以及 AI Agent 的实战与思考。</p><p>我是 <strong>Echo HaoRan</strong>，SRE 运维工程师，也是一名持续实践 AI Agent 的学习者。愿每一次排障、部署与阅读，都能留下可复用的答案。</p></section>
-  <button class="enter-button" id="enter-blog" type="button">进入 <span aria-hidden="true">→</span></button>
-  <p class="enter-hint">双击 Enter 键、点击“进入”，或点击页面任意位置继续</p>
+<main class="boot-screen" id="boot-screen" aria-label="EchoSpace Linux boot screen" tabindex="0">
+  <section class="boot-loader" id="boot-loader" aria-live="polite">
+    <div class="boot-loader__topline"><span class="boot-loader__cursor">▌</span> EchoSpace GNU/Linux <span class="boot-loader__version">2026.08</span></div>
+    <div class="boot-loader__kernel">kernel 6.15.0-echo · tty1 · x86_64</div>
+    <div class="boot-log" aria-label="系统启动日志">
+      <p><span class="boot-time">[ 0.128 ]</span> <b>OK</b> Mounting <em>/blog/archive</em></p>
+      <p><span class="boot-time">[ 0.442 ]</span> <b>OK</b> Linking <em>/var/lib/echospace</em></p>
+      <p><span class="boot-time">[ 0.786 ]</span> <b>OK</b> Indexing <em>600 Markdown posts</em></p>
+      <p><span class="boot-time">[ 1.094 ]</span> <b>OK</b> Starting <em>EchoSpace terminal service</em></p>
+    </div>
+    <div class="boot-progress" aria-hidden="true"><span></span></div>
+    <p class="boot-loader__status">Starting user session <span>▌</span></p>
+  </section>
+
+  <section class="welcome-panel" id="welcome-panel" aria-labelledby="welcome-title" hidden>
+    <div class="welcome-panel__bar"><span class="signal signal--cyan"></span><span class="signal signal--violet"></span><span class="signal signal--lime"></span><span class="welcome-panel__path">/home/echo/space</span><span class="welcome-panel__status">● ONLINE</span></div>
+    <div class="welcome-panel__body">
+      <p class="eyebrow"><span>ECHOSPACE</span> // PERSONAL KNOWLEDGE BASE</p>
+      <h1 id="welcome-title"><span>欢迎来到</span><strong>EchoSpace</strong><i aria-hidden="true">_</i></h1>
+      <p class="welcome-lead">一个以终端为入口的技术博客，记录 Linux 与运维自动化、容器编排、可观测性，以及 AI Agent 的实战与思考。</p>
+      <div class="welcome-meta"><span>USER <b>echo@space</b></span><span>ROLE <b>SRE / BUILDER</b></span><span>UPTIME <b>∞</b></span></div>
+      <p class="welcome-author">我是 <strong>Echo HaoRan</strong>，SRE 运维工程师，也是一名持续实践 AI Agent 的学习者。愿每一次排障、部署与阅读，都能留下可复用的答案。</p>
+      <button class="enter-button" id="enter-blog" type="button"><span class="enter-button__prompt">$</span> 进入 EchoSpace <span aria-hidden="true">→</span></button>
+      <p class="enter-hint">双击 <kbd>Enter</kbd>、点击按钮，或点击页面任意位置继续</p>
+    </div>
+    <div class="welcome-panel__footer"><span>ESC / EXIT</span><span>SESSION: PRESENT</span><span>BUILD: 2026.08</span></div>
+  </section>
 </main>
 <script>
   const screen = document.querySelector('#boot-screen');
-  const enter = () => { sessionStorage.setItem('echospace-entered', 'true'); location.reload(); };
-  document.querySelector('#enter-blog')?.addEventListener('click', event => { event.stopPropagation(); enter(); });
-  screen?.addEventListener('click', enter);
+  const loader = document.querySelector('#boot-loader');
+  const welcome = document.querySelector('#welcome-panel');
+  const enterButton = document.querySelector('#enter-blog');
   let lastEnterAt = 0;
-  screen?.addEventListener('keydown', event => { if (event.key !== 'Enter') return; const now = Date.now(); if (now - lastEnterAt < 500) enter(); lastEnterAt = now; });
+  let bootComplete = false;
+
+  const enter = () => {
+    if (!bootComplete) return;
+    sessionStorage.setItem('echospace-entered', 'true');
+    location.reload();
+  };
+
+  window.setTimeout(() => {
+    bootComplete = true;
+    loader?.setAttribute('hidden', '');
+    welcome?.removeAttribute('hidden');
+    screen?.classList.add('boot-complete');
+    document.dispatchEvent(new CustomEvent('echospace:boot-ready'));
+  }, 1500);
+
+  enterButton?.addEventListener('click', event => { event.stopPropagation(); enter(); });
+  screen?.addEventListener('click', event => { if (event.target !== enterButton) enter(); });
+  screen?.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || !bootComplete) return;
+    const now = Date.now();
+    if (now - lastEnterAt < 500) enter();
+    lastEnterAt = now;
+  });
   screen?.focus();
 </script>
