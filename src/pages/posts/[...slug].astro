@@ -8,6 +8,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const publishedAt = post.data.publishedAt ?? post.data.published ?? new Date(0);
+const imageUrl = (value) => value?.startsWith('/images/') ? `https://images.echohaoran.top/my-blog/posts/${value.slice('/images/'.length)}` : value;
 ---
 <BaseLayout title={`${post.data.title} — echo@space`} description={post.data.description}>
   <main class="article-shell">
@@ -16,8 +17,17 @@ const publishedAt = post.data.publishedAt ?? post.data.published ?? new Date(0);
       <p class="eyebrow">{publishedAt.toLocaleDateString('en-CA')} · {post.data.tags.map(t => `#${t}`).join(' ')}</p>
       <h1>{post.data.title}</h1>
       <p class="lede">{post.data.description}</p>
-      {post.data.image && <img class="hero-image" src={post.data.image} alt="" />}
+      {post.data.image && <img class="hero-image" src={imageUrl(post.data.image)} alt="" />}
       <div class="prose"><Content /></div>
     </article>
   </main>
+  <script>
+    document.querySelectorAll('img').forEach((image) => {
+      image.addEventListener('error', () => {
+        image.classList.add('is-broken');
+        image.alt = 'image unavailable · R2 asset not found';
+      }, { once: true });
+      if (image.src.startsWith(`${location.origin}/images/`)) image.src = `https://images.echohaoran.top/my-blog/posts/${image.getAttribute('src').slice('/images/'.length)}`;
+    });
+  </script>
 </BaseLayout>

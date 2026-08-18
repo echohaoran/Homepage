@@ -14,5 +14,22 @@ const { title = 'echo@space — terminal blog', description = 'A terminal-style 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   </head>
-  <body><slot /></body>
+  <body><slot /><script>
+    const root = document.documentElement;
+    const colors = ['#61dafb', '#ff72d2', '#9b8cff', '#65f3b5', '#ffd166'];
+    let colorIndex = Math.floor(Math.random() * colors.length);
+    let lastMove = 0;
+    const updateGlow = (event) => {
+      const now = performance.now();
+      if (now - lastMove < 24) return;
+      lastMove = now;
+      root.style.setProperty('--cursor-x', `${event.clientX}px`);
+      root.style.setProperty('--cursor-y', `${event.clientY}px`);
+      if (Math.random() < 0.08) {
+        colorIndex = (colorIndex + 1) % colors.length;
+        root.style.setProperty('--cursor-glow', colors[colorIndex]);
+      }
+    };
+    window.addEventListener('pointermove', updateGlow, { passive: true });
+  </script></body>
 </html>
