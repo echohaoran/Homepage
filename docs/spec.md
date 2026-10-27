@@ -1,3 +1,15 @@
+# 当前规格：EchoSpace 静态主页（2026-10-28）
+
+- 终端风格和 Binance 参考体系的黄色强调色，适配桌面和移动端。
+- 明确链接至博客、AI-News 和 GitHub，以及公开项目仓库；不展示个人敏感资料。
+- Three.js 信号收集场景支持点击和拖动；提供键盘可用的收集、重置及可选音效控制。
+- Tone.js 音效默认关闭，在用户启用后加载；支持减少动态效果，WebGL 不可用时可通过按钮继续互动。
+- 使用 Astro 静态构建并发布到 Cloudflare Pages；旧文章和 RSS 只重定向到博客首页。
+
+---
+
+以下为旧版博客的历史规格，不再适用于首页。
+
 # Terminal blog filesystem
 
 Build an Astro-powered terminal blog whose homepage behaves like a small Bash filesystem.

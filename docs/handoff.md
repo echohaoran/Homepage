@@ -1,3 +1,13 @@
+# 当前交接（2026-10-28）
+
+主页已切换到 `site/`，运行 `npm run dev` 开发、`npm run build` 生成纯静态 `dist/`。Cloudflare Pages 使用 `npm run build` 和 `dist`，建议 Node.js 22；部署配置需在现有 Cloudflare 项目中按此更新。旧 `/posts/*` 和 `/rss.xml` 通过 `site/public/_redirects` 跳转至博客首页。
+
+首页互动与回退逻辑在 `site/scripts/signal.js`；默认静音，音效由用户开启。项目不需要在构建时克隆内容仓库。原 `src/` 和旧脚本仅作历史保留，不参与构建；旧文章派发工作流已改为静态构建检查。
+
+---
+
+以下为旧版博客的历史交接。
+
 # Handoff
 
 ## Status
