@@ -58,7 +58,7 @@ if (rainCanvas && rainContext) {
         const x = index * fontSize;
         const y = column.y * fontSize;
         const character = glyphs[Math.floor(Math.random() * glyphs.length)];
-        rainContext.fillStyle = Math.random() > 0.93 ? '#aaffc5' : '#2bdd72';
+        rainContext.fillStyle = Math.random() > 0.93 ? '#fff1ab' : '#d8b734';
         rainContext.fillText(character, x, y);
         column.y += column.speed;
         if (y > rainCanvas.height + column.length * fontSize) column.y = -Math.random() * 25;
