@@ -2,6 +2,8 @@
 
 EchoSpace 是 Astro 静态个人主页。源码入口为 `site/pages/index.astro`，样式为 `site/styles/home.css`，Three.js 六面盒子与按需加载的 Tone.js 互动位于 `site/scripts/box.js`，进场与矩阵代码雨位于 `site/scripts/effects.js`。Banner 只展示可拖动的立体盒子：正面为信号收集游戏，四个侧面连接博客、AI 资讯、GitHub 和开源项目，背面为个人介绍。下方提供选面按钮和直接链接。主页引导访问 `blog.echohaoran.top`、`news.echohaoran.top` 与 GitHub。公开身份为 EchoHaoRan，各平台媒体账号统一使用「AI喵实验室」；公开介绍聚焦创作方向，不包含个人敏感信息。
 
+收集五个信号后进入 Shell 视图，逻辑位于 `site/scripts/shell.js`。支持 `ls`、`cat`、`cd <入口>`、`cd ~`、`help`、`clear`、命令历史与 Tab 补全；返回主页时重置信号。站点跳转只使用预定义的公开入口。
+
 `npm run build` 生成 Cloudflare Pages 可用的 `dist/`，无需文章仓库、服务端或密钥。旧文章和 RSS 不再生成；Pages 将旧路径重定向到博客首页。`src/` 和旧脚本保留为历史资料，不参与当前构建。
 
 ---

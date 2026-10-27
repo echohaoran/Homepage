@@ -34,7 +34,7 @@ let current = 'front';
 function updateGame() {
   scoreNode.textContent = String(found.size).padStart(2, '0');
   collectButton.disabled = found.size === 5;
-  status.textContent = found.size === 5 ? '信号收集完成，可以重置后再玩。' : `已收集 ${found.size} / 5 个信号。`;
+  status.textContent = found.size === 5 ? '信号收集完成，正在进入终端。' : `已收集 ${found.size} / 5 个信号。`;
   redrawFront();
 }
 function collect(index) {
@@ -42,9 +42,12 @@ function collect(index) {
   found.add(index);
   updateGame();
   if (soundOn && synth) synth.triggerAttackRelease(['C5', 'E5', 'G5', 'B5', 'C6'][found.size - 1], '16n');
+  if (found.size === 5) window.dispatchEvent(new CustomEvent('echo:signal-complete'));
 }
 collectButton.addEventListener('click', () => collect(frontPoints.findIndex((_, index) => !found.has(index))));
-resetButton.addEventListener('click', () => { found = new Set(); updateGame(); });
+function resetGame() { found = new Set(); updateGame(); }
+resetButton.addEventListener('click', resetGame);
+window.addEventListener('echo:reset-signal', resetGame);
 soundButton.addEventListener('click', async () => {
   if (soundOn) {
     soundOn = false;
@@ -254,14 +257,19 @@ try {
   invalidate = () => { if (motion.matches) render(); };
   const resize = () => { const { width, height } = canvas.getBoundingClientRect(); if (!width || !height) return; renderer.setSize(width, height, false); camera.aspect = width / height; camera.updateProjectionMatrix(); render(); };
   new ResizeObserver(resize).observe(canvas); resize();
-  let frame = 0, lastDraw = 0;
+  let frame = 0, lastDraw = 0, shellActive = false;
   const animate = (now) => {
-    if (document.hidden || motion.matches) { frame = 0; return; }
+    if (document.hidden || motion.matches || shellActive) { frame = 0; return; }
     if (target) { box.quaternion.slerp(target, .12); if (box.quaternion.angleTo(target) < .005) { box.quaternion.copy(target); target = null; } }
     if (now - lastDraw > 65) { phase += .025; redrawFront(); lastDraw = now; }
     render(); frame = requestAnimationFrame(animate);
   };
-  const syncMotion = () => { if (!document.hidden && !motion.matches && !frame) frame = requestAnimationFrame(animate); };
+  const syncMotion = () => { if (!document.hidden && !motion.matches && !shellActive && !frame) frame = requestAnimationFrame(animate); };
+  window.addEventListener('echo:shell-state', (event) => {
+    shellActive = event.detail.active;
+    if (shellActive && frame) { cancelAnimationFrame(frame); frame = 0; }
+    if (!shellActive) { render(); syncMotion(); }
+  });
   document.addEventListener('visibilitychange', syncMotion); motion.addEventListener('change', syncMotion); syncMotion();
 } catch (error) {
   console.warn('3D scene unavailable', error);

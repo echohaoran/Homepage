@@ -1,6 +1,6 @@
 # 当前版本：EchoSpace 个人主页
 
-当前首页通过 Three.js 立体盒子提供博客、AI-News、GitHub 等导航和信号收集互动。音效使用 Tone.js，默认关闭，用户主动开启后才加载。Astro 静态构建使用 `site/`，不再拉取文章内容。Cloudflare Pages 的构建命令为 `npm run build`，输出目录为 `dist`，推荐 Node.js 22。旧文章与 RSS 路径在 Pages 通过 `site/public/_redirects` 跳转至博客首页。
+当前首页通过 Three.js 立体盒子提供博客、AI-News、GitHub 等导航和信号收集互动。收集五个信号可进入支持 `ls`、`cat`、`cd`、`cd ~` 和 Tab 补全的 Shell。音效使用 Tone.js，默认关闭，用户主动开启后才加载。Astro 静态构建使用 `site/`，不再拉取文章内容。Cloudflare Pages 的构建命令为 `npm run build`，输出目录为 `dist`，推荐 Node.js 22。旧文章与 RSS 路径在 Pages 通过 `site/public/_redirects` 跳转至博客首页。
 
 以下是旧博客的历史文档，不代表当前首页功能或构建方式。
 

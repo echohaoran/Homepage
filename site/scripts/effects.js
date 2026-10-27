@@ -34,6 +34,7 @@ if (rainCanvas && rainContext) {
   let columns = [];
   let frame = 0;
   let lastFrame = 0;
+  let shellActive = false;
 
   function resizeRain() {
     const { width, height } = rainCanvas.getBoundingClientRect();
@@ -47,7 +48,7 @@ if (rainCanvas && rainContext) {
     rainContext.font = `${fontSize}px monospace`;
   }
   function drawRain(now) {
-    if (document.hidden || reducedMotion.matches) { frame = 0; return; }
+    if (document.hidden || reducedMotion.matches || shellActive) { frame = 0; return; }
     if (now - lastFrame >= 45) {
       lastFrame = now;
       rainContext.globalCompositeOperation = 'destination-out';
@@ -67,7 +68,7 @@ if (rainCanvas && rainContext) {
     frame = requestAnimationFrame(drawRain);
   }
   function syncRain() {
-    if (reducedMotion.matches || document.hidden) {
+    if (reducedMotion.matches || document.hidden || shellActive) {
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
       if (reducedMotion.matches) rainContext.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
@@ -79,5 +80,6 @@ if (rainCanvas && rainContext) {
   resizeRain();
   document.addEventListener('visibilitychange', syncRain);
   reducedMotion.addEventListener('change', syncRain);
+  window.addEventListener('echo:shell-state', (event) => { shellActive = event.detail.active; syncRain(); });
   syncRain();
 }
