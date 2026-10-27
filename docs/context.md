@@ -1,6 +1,6 @@
 # 当前项目上下文（2026-10-28）
 
-EchoSpace 是 Astro 静态个人主页。源码入口为 `site/pages/index.astro`，样式为 `site/styles/home.css`，Three.js 和按需加载的 Tone.js 互动位于 `site/scripts/signal.js`。主页引导访问 `blog.echohaoran.top`、`news.echohaoran.top` 与 GitHub。公开介绍仅描述创作方向，不包含个人敏感信息。
+EchoSpace 是 Astro 静态个人主页。源码入口为 `site/pages/index.astro`，样式为 `site/styles/home.css`，Three.js 和按需加载的 Tone.js 互动位于 `site/scripts/signal.js`。主页引导访问 `blog.echohaoran.top`、`news.echohaoran.top` 与 GitHub。公开身份为 EchoHaoRan，各平台媒体账号统一使用「AI喵实验室」；公开介绍聚焦创作方向，不包含个人敏感信息。
 
 `npm run build` 生成 Cloudflare Pages 可用的 `dist/`，无需文章仓库、服务端或密钥。旧文章和 RSS 不再生成；Pages 将旧路径重定向到博客首页。`src/` 和旧脚本保留为历史资料，不参与当前构建。
 
