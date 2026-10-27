@@ -24,3 +24,60 @@ if (!reducedMotion.matches) {
 } else {
   overlay?.remove();
 }
+
+// A low-resolution canvas keeps the code rain light, even on high-density displays.
+const rainCanvas = document.querySelector('#matrix-rain');
+const rainContext = rainCanvas?.getContext('2d');
+if (rainCanvas && rainContext) {
+  const glyphs = 'アイウエカキクケサシスセタチツテナニヌネ012345789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const fontSize = 15;
+  let columns = [];
+  let frame = 0;
+  let lastFrame = 0;
+
+  function resizeRain() {
+    const { width, height } = rainCanvas.getBoundingClientRect();
+    rainCanvas.width = Math.max(1, Math.round(width));
+    rainCanvas.height = Math.max(1, Math.round(height));
+    columns = Array.from({ length: Math.ceil(width / fontSize) }, () => ({
+      y: Math.random() * height / fontSize - 25,
+      speed: 0.45 + Math.random() * 0.65,
+      length: 8 + Math.random() * 22,
+    }));
+    rainContext.font = `${fontSize}px monospace`;
+  }
+  function drawRain(now) {
+    if (document.hidden || reducedMotion.matches) { frame = 0; return; }
+    if (now - lastFrame >= 45) {
+      lastFrame = now;
+      rainContext.globalCompositeOperation = 'destination-out';
+      rainContext.fillStyle = 'rgba(0,0,0,0.09)';
+      rainContext.fillRect(0, 0, rainCanvas.width, rainCanvas.height);
+      rainContext.globalCompositeOperation = 'source-over';
+      columns.forEach((column, index) => {
+        const x = index * fontSize;
+        const y = column.y * fontSize;
+        const character = glyphs[Math.floor(Math.random() * glyphs.length)];
+        rainContext.fillStyle = Math.random() > 0.93 ? '#aaffc5' : '#2bdd72';
+        rainContext.fillText(character, x, y);
+        column.y += column.speed;
+        if (y > rainCanvas.height + column.length * fontSize) column.y = -Math.random() * 25;
+      });
+    }
+    frame = requestAnimationFrame(drawRain);
+  }
+  function syncRain() {
+    if (reducedMotion.matches || document.hidden) {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      if (reducedMotion.matches) rainContext.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
+      return;
+    }
+    if (!frame) frame = requestAnimationFrame(drawRain);
+  }
+  new ResizeObserver(resizeRain).observe(rainCanvas);
+  resizeRain();
+  document.addEventListener('visibilitychange', syncRain);
+  reducedMotion.addEventListener('change', syncRain);
+  syncRain();
+}

@@ -25,7 +25,7 @@ function playNote() {
 function updateStatus() {
   score.textContent = String(collected).padStart(2, '0');
   collectButton.disabled = collected === 5;
-  status.textContent = collected === 5 ? '信号收集完成！选择一个入口继续探索。' : `已收集 ${collected} / 5 个信号，点击黄色信号继续。`;
+  status.textContent = collected === 5 ? '信号收集完成！选择一个入口继续探索。' : `已收集 ${collected} / 5 个信号，点击绿色信号继续。`;
 }
 function collect(node) {
   if (!node || node.userData.collected || collected >= 5) return;
@@ -77,12 +77,12 @@ try {
   camera.position.set(0, 0, 8.8);
   field = new THREE.Group();
   scene.add(field);
-  const gold = new THREE.MeshBasicMaterial({ color: 0xfcd535 });
-  const mutedGold = new THREE.LineBasicMaterial({ color: 0x9c8d3c, transparent: true, opacity: 0.55 });
-  const dimGold = new THREE.LineBasicMaterial({ color: 0x7f773f, transparent: true, opacity: 0.35 });
-  const sphere = new THREE.Mesh(new THREE.IcosahedronGeometry(1.35, 2), new THREE.MeshBasicMaterial({ color: 0xd9bd3c, wireframe: true, transparent: true, opacity: 0.26 }));
+  const signalMaterial = new THREE.MeshBasicMaterial({ color: 0x64ff9b });
+  const mutedSignal = new THREE.LineBasicMaterial({ color: 0x208f4d, transparent: true, opacity: 0.55 });
+  const dimSignal = new THREE.LineBasicMaterial({ color: 0x176a3d, transparent: true, opacity: 0.35 });
+  const sphere = new THREE.Mesh(new THREE.IcosahedronGeometry(1.35, 2), new THREE.MeshBasicMaterial({ color: 0x36d476, wireframe: true, transparent: true, opacity: 0.26 }));
   field.add(sphere);
-  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.55, 1), new THREE.MeshBasicMaterial({ color: 0xfcd535, wireframe: true, transparent: true, opacity: 0.5 }));
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.55, 1), new THREE.MeshBasicMaterial({ color: 0x64ff9b, wireframe: true, transparent: true, opacity: 0.5 }));
   field.add(core);
   for (let i = 0; i < 3; i++) {
     const points = [];
@@ -90,7 +90,7 @@ try {
       const a = j / 128 * Math.PI * 2;
       points.push(new THREE.Vector3(Math.cos(a) * 2.35, Math.sin(a) * 2.35, 0));
     }
-    const ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), i === 0 ? mutedGold : dimGold);
+    const ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), i === 0 ? mutedSignal : dimSignal);
     ring.rotation.set(i * 0.83 + 0.4, i * 0.65, i * 0.47);
     field.add(ring);
   }
@@ -101,13 +101,13 @@ try {
   const random = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
   for (let i = 0; i < 170; i++) positions.push((random() - 0.5) * 12, (random() - 0.5) * 8, (random() - 0.5) * 5 - 1);
   starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  scene.add(new THREE.Points(starGeometry, new THREE.PointsMaterial({ color: 0xe6c944, size: 0.025, transparent: true, opacity: 0.65 })));
+  scene.add(new THREE.Points(starGeometry, new THREE.PointsMaterial({ color: 0x4bda85, size: 0.025, transparent: true, opacity: 0.65 })));
   const coords = [[-2.1, 0.9, 0.3], [-1.25, -1.8, 0.2], [0.45, 2.2, 0.3], [2.1, 1, 0.2], [1.65, -1.65, 0.5]];
   nodes = coords.map(([x, y, z]) => {
     const group = new THREE.Group();
     group.position.set(x, y, z);
-    const diamond = new THREE.Mesh(new THREE.OctahedronGeometry(0.13, 0), gold);
-    const halo = new THREE.Mesh(new THREE.RingGeometry(0.19, 0.205, 32), new THREE.MeshBasicMaterial({ color: 0xfcd535, transparent: true, opacity: 0.75, side: THREE.DoubleSide }));
+    const diamond = new THREE.Mesh(new THREE.OctahedronGeometry(0.13, 0), signalMaterial);
+    const halo = new THREE.Mesh(new THREE.RingGeometry(0.19, 0.205, 32), new THREE.MeshBasicMaterial({ color: 0x64ff9b, transparent: true, opacity: 0.75, side: THREE.DoubleSide }));
     // The transparent hit target makes the small signal easy to click and tap.
     const hit = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 8), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
     hit.userData.signal = group;
