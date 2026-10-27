@@ -25,7 +25,7 @@ function playNote() {
 function updateStatus() {
   score.textContent = String(collected).padStart(2, '0');
   collectButton.disabled = collected === 5;
-  status.textContent = collected === 5 ? '信号收集完成！继续探索下方的空间。' : `已收集 ${collected} / 5 个信号，点击黄色信号继续。`;
+  status.textContent = collected === 5 ? '信号收集完成！选择一个入口继续探索。' : `已收集 ${collected} / 5 个信号，点击黄色信号继续。`;
 }
 function collect(node) {
   if (!node || node.userData.collected || collected >= 5) return;
