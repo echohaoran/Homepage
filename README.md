@@ -1,6 +1,6 @@
 # EchoSpace 个人主页
 
-这是一个面向公众的终端风格个人主页，提供博客、AI-News 和 GitHub 导航，以及 Three.js 信号收集互动。站点由 Astro 静态构建，不需要拉取文章内容或任何服务端密钥。
+这是一个面向公众的终端风格个人主页，提供博客、AI-News 和 GitHub 导航，以及 Three.js 六面盒子和信号收集互动。站点由 Astro 静态构建，不需要拉取文章内容或任何服务端密钥。
 
 ```bash
 npm install
@@ -10,7 +10,7 @@ npm run build
 
 Cloudflare Pages 设置：构建命令 `npm run build`，构建输出目录 `dist`，建议 Node.js 22。旧 `/posts/*` 和 `/rss.xml` 访问在 Pages 上重定向到博客首页。
 
-当前源码入口为 `site/pages/index.astro`，交互位于 `site/scripts/signal.js`，样式位于 `site/styles/home.css`。下方保留旧版项目说明作为历史记录；其内容源和构建方式不再适用于当前主页。
+当前源码入口为 `site/pages/index.astro`，交互位于 `site/scripts/box.js`，样式位于 `site/styles/home.css`。下方保留旧版项目说明作为历史记录；其内容源和构建方式不再适用于当前主页。
 
 ---
 
