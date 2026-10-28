@@ -9,7 +9,7 @@
 - [x] 将主页重构为面向公众的静态导航空间。
 - [x] 加入 Three.js 信号互动与可选 Tone.js 音效。
 - [x] 验证静态构建、桌面和移动端布局、链接、互动与重置。
-- [ ] 在 Cloudflare Pages 将构建命令设置为 `npm run build`、输出目录设置为 `dist`，并部署验证。
+- [x] 推送主页和已确认的页脚，验证 Cloudflare Worker 构建、正式域名和静态重定向。
 
 ---
 

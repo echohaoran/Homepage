@@ -8,7 +8,7 @@ npm run dev
 npm run build
 ```
 
-Cloudflare Pages 设置：构建命令 `npm run build`，构建输出目录 `dist`，建议 Node.js 22。旧 `/posts/*` 和 `/rss.xml` 访问在 Pages 上重定向到博客首页。
+生产环境使用 Cloudflare Worker Git 构建：构建命令 `npm run build`，部署命令 `npx wrangler deploy --assets ./dist --name terminal-blog --compatibility-date 2026-08-14`。静态产物位于 `dist`，也可部署到 Cloudflare Pages；旧 `/posts/*` 和 `/rss.xml` 路径重定向到博客首页。
 
 当前源码入口为 `site/pages/index.astro`，交互位于 `site/scripts/box.js`，样式位于 `site/styles/home.css`。下方保留旧版项目说明作为历史记录；其内容源和构建方式不再适用于当前主页。
 

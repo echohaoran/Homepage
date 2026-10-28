@@ -1,6 +1,8 @@
 # 当前交接（2026-10-28）
 
-主页已切换到 `site/`，运行 `npm run dev` 开发、`npm run build` 生成纯静态 `dist/`。Cloudflare Pages 使用 `npm run build` 和 `dist`，建议 Node.js 22；部署配置需在现有 Cloudflare 项目中按此更新。旧 `/posts/*` 和 `/rss.xml` 通过 `site/public/_redirects` 跳转至博客首页。
+主页已切换到 `site/`，运行 `npm run dev` 开发、`npm run build` 生成纯静态 `dist/`。生产环境实际使用 Cloudflare Worker `terminal-blog` 的 Git 构建，生产分支为 `main`，构建命令为 `npm run build`，部署命令为 `npx wrangler deploy --assets ./dist --name terminal-blog --compatibility-date 2026-08-14`。旧 `/posts/*` 和 `/rss.xml` 通过 `site/public/_redirects` 跳转至博客首页。
+
+2026-10-28 已将页面与联系方式页脚发布至 `https://echohaoran.top`；内容提交 `4e71127` 的 Cloudflare 版本 `52fa92e9` 状态为就绪，线上主页、Shell、图标、收款二维码及旧路径跳转均已验证。原生产版本 `d5d6d28d` 保留在 Cloudflare 部署历史中，可用于回滚。
 
 首页六面盒子、信号互动与回退逻辑在 `site/scripts/box.js`；默认静音，音效由用户开启。项目不需要在构建时克隆内容仓库。原 `src/` 和旧脚本仅作历史保留，不参与构建；旧文章派发工作流已改为静态构建检查。
 
