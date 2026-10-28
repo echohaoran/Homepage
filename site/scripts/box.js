@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { playSignal, setupSound } from './audio.js';
 
 const canvas = document.querySelector('#box-canvas');
 const fallback = document.querySelector('#box-fallback');
@@ -6,7 +7,6 @@ const scoreNode = document.querySelector('#score');
 const status = document.querySelector('#game-status');
 const collectButton = document.querySelector('#collect-button');
 const resetButton = document.querySelector('#game-reset');
-const soundButton = document.querySelector('#sound-toggle');
 const faceLabel = document.querySelector('#current-face');
 const faceNumber = document.querySelector('#face-number');
 const stageFaceNumber = document.querySelector('#stage-face-number');
@@ -25,7 +25,6 @@ const dim = '#aaa48f';
 const frontPoints = [[333, 351], [510, 260], [721, 327], [694, 585], [416, 641]];
 let found = new Set();
 let soundOn = false;
-let synth;
 let redrawFront = () => {};
 let invalidate = () => {};
 let rotateTo = () => {};
@@ -41,32 +40,14 @@ function collect(index) {
   if (index < 0 || found.has(index)) return;
   found.add(index);
   updateGame();
-  if (soundOn && synth) synth.triggerAttackRelease(['C5', 'E5', 'G5', 'B5', 'C6'][found.size - 1], '16n');
+  playSignal(found.size);
   if (found.size === 5) window.dispatchEvent(new CustomEvent('echo:signal-complete'));
 }
 collectButton.addEventListener('click', () => collect(frontPoints.findIndex((_, index) => !found.has(index))));
 function resetGame() { found = new Set(); updateGame(); }
 resetButton.addEventListener('click', resetGame);
 window.addEventListener('echo:reset-signal', resetGame);
-soundButton.addEventListener('click', async () => {
-  if (soundOn) {
-    soundOn = false;
-  } else {
-    try {
-      const Tone = await import('tone');
-      await Tone.start();
-      synth ||= new Tone.Synth({ oscillator: { type: 'sine' }, envelope: { attack: 0.01, decay: 0.18, sustain: 0.02, release: 0.2 }, volume: -18 }).toDestination();
-      soundOn = true;
-      synth.triggerAttackRelease('C5', '16n');
-    } catch {
-      status.textContent = '音效暂不可用，仍可继续收集信号。';
-      return;
-    }
-  }
-  soundButton.textContent = soundOn ? 'SOUND ON' : 'SOUND OFF';
-  soundButton.setAttribute('aria-pressed', String(soundOn));
-  redrawFront();
-});
+setupSound((value) => { soundOn = value; redrawFront(); }, () => { status.textContent = '声音暂不可用，仍可继续使用页面。'; });
 function showFace(id) {
   current = id;
   faceLabel.textContent = faceInfo[id].title;

@@ -6,6 +6,8 @@
 
 收集完五个信号后播放过场并打开 Shell；命令解析与 Tab 补全在 `site/scripts/shell.js`，`cd ~` 返回盒子并重置游戏。切换到 Shell 时停止后台 Three.js 与代码雨动画，返回后恢复。
 
+声音由 `site/scripts/audio.js` 负责：用户启用后以 Tone.js 合成背景音乐和交互提示音，并通过节拍事件驱动视觉脉动。Shell 与主页共用开关，切换标签页时暂停播放。
+
 ---
 
 以下为旧版博客的历史交接。

@@ -35,6 +35,7 @@ if (rainCanvas && rainContext) {
   let frame = 0;
   let lastFrame = 0;
   let shellActive = false;
+  let beatEnergy = 0;
 
   function resizeRain() {
     const { width, height } = rainCanvas.getBoundingClientRect();
@@ -59,11 +60,12 @@ if (rainCanvas && rainContext) {
         const x = index * fontSize;
         const y = column.y * fontSize;
         const character = glyphs[Math.floor(Math.random() * glyphs.length)];
-        rainContext.fillStyle = Math.random() > 0.93 ? '#fff1ab' : '#d8b734';
+        rainContext.fillStyle = Math.random() > 0.93 - beatEnergy * .08 ? '#fff1ab' : '#d8b734';
         rainContext.fillText(character, x, y);
-        column.y += column.speed;
+        column.y += column.speed * (1 + beatEnergy * .25);
         if (y > rainCanvas.height + column.length * fontSize) column.y = -Math.random() * 25;
       });
+      beatEnergy *= .86;
     }
     frame = requestAnimationFrame(drawRain);
   }
@@ -81,5 +83,15 @@ if (rainCanvas && rainContext) {
   document.addEventListener('visibilitychange', syncRain);
   reducedMotion.addEventListener('change', syncRain);
   window.addEventListener('echo:shell-state', (event) => { shellActive = event.detail.active; syncRain(); });
+  window.addEventListener('echo:music-beat', () => { if (!reducedMotion.matches) beatEnergy = 1; });
   syncRain();
 }
+
+let pulseTimer;
+window.addEventListener('echo:music-beat', () => {
+  if (reducedMotion.matches) return;
+  const surface = document.querySelector('.home').hidden ? document.querySelector('.shell-screen') : document.querySelector('.home');
+  surface.classList.add('music-beat');
+  clearTimeout(pulseTimer);
+  pulseTimer = setTimeout(() => surface.classList.remove('music-beat'), 180);
+});

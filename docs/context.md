@@ -4,6 +4,8 @@ EchoSpace 是 Astro 静态个人主页。源码入口为 `site/pages/index.astro
 
 收集五个信号后进入 Shell 视图，逻辑位于 `site/scripts/shell.js`。支持 `ls`、`cat`、`cd <入口>`、`cd ~`、`help`、`clear`、命令历史与 Tab 补全；返回主页时重置信号。站点跳转只使用预定义的公开入口。
 
+`site/scripts/audio.js` 在访客主动开启声音后按需加载 Tone.js，生成循环背景音乐、节拍事件与按钮音效；主页和 Shell 的开关同步。背景页面暂停播放，回到页面后恢复。
+
 `npm run build` 生成 Cloudflare Pages 可用的 `dist/`，无需文章仓库、服务端或密钥。旧文章和 RSS 不再生成；Pages 将旧路径重定向到博客首页。`src/` 和旧脚本保留为历史资料，不参与当前构建。
 
 ---
