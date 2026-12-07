@@ -1,48 +1,18 @@
 ---
-interface Props { variant?: 'home' | 'shell' }
-const { variant = 'home' } = Astro.props;
-const contacts = [
-  { label: '微信公众号', image: 'wechat-public.png', url: 'http://weixin.qq.com/r/mp/aS_zq0-E-xKArQvI93p7' },
-  { label: '小红书', image: 'xiaohongshu.png', url: 'http://xhslink.com/m/8eqzBqQl4f' },
-  { label: 'QQ群', image: 'qq-group.png', url: 'https://qm.qq.com/q/bdXbdLscDK' },
-];
-const profiles = [
-  { label: 'CNB', url: 'https://cnb.cool/u/echohaoran' },
-  { label: 'GitHub', url: 'https://github.com/echohaoran?tab=repositories' },
-  { label: 'Gitee', url: 'https://gitee.com/echohaoran' },
-  { label: 'Email', url: 'mailto:echohaoran@gmail.com' },
-];
-const sites = [
-  { label: '博客', url: 'https://blog.echohaoran.top/' },
-  { label: 'AI-News', url: 'https://news.echohaoran.top/' },
-  { label: 'Agent', url: 'https://news.echohaoran.top/agent' },
+import QrDisclosure from './QrDisclosure.astro';
+const methods = [
+  { label: '微信赞赏', image: 'wechat-pay.png' },
+  { label: '支付宝赞赏', image: 'alipay.png' },
 ];
 ---
-<footer class:list={['contact-footer', { 'contact-footer--shell': variant === 'shell' }]}>
-  <div class="footer-topline"><span>// CONNECT &amp; SUPPORT</span><span>STAY CURIOUS <b>✳</b></span></div>
-  <div class="footer-grid">
-    <div class="footer-identity"><a href="/" aria-label="Echo 与 AI喵实验室首页"><span class="footer-mark">&gt;_</span><strong>Echo<span>&amp;</span>AI-Meow</strong></a><p>技术、创造与好奇心。<br />在这里，继续探索。</p></div>
-    <div class="footer-group"><h2>联系与关注</h2><div class="footer-items">
-      {contacts.map((contact) => <details class="footer-dropdown"><summary>{contact.label}<span>↗</span></summary><div class="footer-popover contact-popover"><strong>{contact.label}</strong><img src={`/footer-assets/${contact.image}`} alt={`${contact.label}二维码`} width="200" height="200" loading="lazy" /><a href={contact.url} target="_blank" rel="noopener noreferrer">打开{contact.label} ↗</a><small>扫码关注，或点击链接打开</small></div></details>)}
-      {profiles.map((profile) => <a href={profile.url} target={profile.url.startsWith('mailto:') ? undefined : '_blank'} rel={profile.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}>{profile.label}<span>↗</span></a>)}
-    </div></div>
-    <div class="footer-group footer-support"><h2>支持创作</h2><p>如果这些内容对你有帮助，<br />欢迎请我喝一杯咖啡。</p><details class="footer-dropdown support-dropdown"><summary>☕ &nbsp; 请我喝咖啡 <span>↗</span></summary><div class="footer-popover support-popover"><strong>请我喝杯咖啡</strong><div class="support-codes"><a href="/footer-assets/wechat-pay.png" target="_blank" rel="noopener noreferrer"><img src="/footer-assets/wechat-pay.png" alt="微信支付收款二维码" width="160" height="160" loading="lazy" /><span>微信支付 ↗</span></a><a href="/footer-assets/alipay.png" target="_blank" rel="noopener noreferrer"><img src="/footer-assets/alipay.png" alt="支付宝收款二维码" width="160" height="160" loading="lazy" /><span>支付宝 ↗</span></a></div><small>使用对应 App 扫码支持</small></div></details></div>
-  </div>
-  <div class="footer-bottom"><span>© {new Date().getFullYear()} ECHOHAORAN <b>//</b> AI喵实验室</span><nav aria-label="其他网站">{sites.map((site) => <a href={site.url} target="_blank" rel="noopener noreferrer">{site.label} ↗</a>)}</nav><span>END OF TRANSMISSION <b>_</b></span></div>
+<footer>
+  <section id="support" aria-labelledby="support-title">
+    <h2 id="support-title">打赏</h2>
+    <div class="payment-methods">
+      {methods.map(({ label, image }) => (
+        <QrDisclosure {image} {label} name="payment-code">{label}</QrDisclosure>
+      ))}
+    </div>
+  </section>
+  <p class="credit" lang="en">design by echowang</p>
 </footer>
-<style>
-.contact-footer{position:relative;width:min(1320px,calc(100% - 100px));margin:32px auto 0;padding:24px 0 20px;border-top:1px solid #4a4635;color:#c9c5b4;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}.contact-footer--shell{width:min(1120px,calc(100% - 80px))}.footer-topline{display:flex;justify-content:space-between;gap:12px;color:#cdbb68;font-size:9px;letter-spacing:.1em}.footer-topline span:last-child{color:#8c897c}.footer-topline b,.footer-bottom b{color:#fcd535}.footer-grid{display:grid;grid-template-columns:1fr 1.8fr 1fr;gap:35px;padding:25px 0 30px}.footer-identity>a{display:inline-flex;align-items:center;gap:10px;color:#f2f1e9;text-decoration:none;font-size:15px;letter-spacing:-.06em}.footer-mark{display:grid;place-items:center;width:28px;height:28px;background:#fcd535;color:#10110d;font-size:12px;font-weight:800}.footer-identity strong>span{color:#fcd535}.footer-identity p,.footer-support p{margin:11px 0 0;color:#a7a697;font:12px/1.8 system-ui,"PingFang SC",sans-serif}.footer-group h2{margin:0 0 13px;color:#f0ede2;font:600 12px system-ui,"PingFang SC",sans-serif}.footer-items{display:flex;flex-wrap:wrap;gap:7px}.footer-items>a,.footer-dropdown>summary{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;padding:6px 10px;border:1px solid #464432;background:#171711d9;color:#c9c5b4;text-decoration:none;font:11px/1.4 system-ui,"PingFang SC",sans-serif;cursor:pointer;list-style:none;transition:color .2s,border-color .2s}.footer-dropdown>summary::-webkit-details-marker{display:none}.footer-items>a:hover,.footer-dropdown>summary:hover,.footer-dropdown[open]>summary{color:#fcd535;border-color:#ac963b}.footer-items>a:focus-visible,.footer-dropdown>summary:focus-visible,.footer-popover a:focus-visible,.footer-bottom a:focus-visible{outline:2px solid #fcd535;outline-offset:3px}.footer-items>a>span,.footer-dropdown>summary>span{color:#fcd535;font-family:monospace}.footer-dropdown{position:relative}.footer-popover{position:absolute;z-index:50;bottom:calc(100% + 8px);left:0;width:224px;padding:14px;border:1px solid #6b5d32;background:#151612;color:#eee9d8;box-shadow:0 16px 45px #000b;text-align:center}.footer-popover strong{display:block;margin-bottom:10px;color:#f2efe3;font:600 13px system-ui,sans-serif}.footer-popover img{display:block;max-width:100%;aspect-ratio:1;object-fit:contain;background:#fff}.contact-popover img{width:196px;height:196px}.footer-popover>a{display:block;margin-top:10px;color:#fcd535;text-decoration:none;font:12px system-ui,sans-serif}.footer-popover small{display:block;margin-top:8px;color:#aaa99b;font:11px system-ui,sans-serif}.footer-support p{margin:0 0 14px}.support-dropdown{display:inline-block}.support-dropdown>summary{border-color:#9b8836;color:#fcd535}.support-popover{left:auto;right:0;width:360px}.support-codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.support-codes a{display:grid;gap:7px;color:#e0dac3;text-decoration:none;font:12px system-ui,sans-serif}.support-codes img{width:100%;height:auto}.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:16px;border-top:1px solid #35352b;color:#919185;font-size:9px;letter-spacing:.04em}.footer-bottom nav{display:flex;flex-wrap:wrap;gap:16px}.footer-bottom a{color:#b5b2a2;text-decoration:none}.footer-bottom a:hover{color:#fcd535}@media(max-width:1000px){.contact-footer{width:calc(100% - 64px)}.contact-footer--shell{width:min(1120px,calc(100% - 80px))}.footer-grid{grid-template-columns:1fr 1.5fr;gap:25px}.footer-support{grid-column:2}}@media(max-width:700px){.contact-footer,.contact-footer--shell{width:calc(100% - 36px);margin-top:24px}.footer-grid{grid-template-columns:1fr;gap:23px;padding:23px 0}.footer-support{grid-column:auto}.footer-support p br{display:none}.footer-popover{position:fixed;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(224px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}.support-popover{width:min(360px,calc(100vw - 32px))}.contact-popover img{width:100%;height:auto}.footer-bottom>span:last-child{display:none}}
-</style>
-<script>
-  document.addEventListener('click', (event) => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    const selected = target.closest('.footer-dropdown');
-    document.querySelectorAll<HTMLDetailsElement>('.footer-dropdown[open]').forEach((item) => { if (item !== selected) item.open = false; });
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return;
-    const open = document.querySelector<HTMLDetailsElement>('.footer-dropdown[open]');
-    if (open) { open.open = false; open.querySelector('summary')?.focus(); }
-  });
-</script>

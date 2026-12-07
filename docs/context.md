@@ -1,4 +1,8 @@
-# 当前项目上下文（2026-10-28）
+# 当前项目上下文
+
+汪多多是只猫 · 个人项目导航使用 Astro 静态渲染，入口为 `site/pages/index.astro`，排版位于 `site/styles/home.css`。Hero 与项目目录之间的独立置顶导航以带 favicon 的卡片展示 LQD Linux 快速部署、个人技术博客和 Github。目录还包含 Gitee、CNB、小红书与微信公众号。邮箱和 QQ 群也在项目目录中。页脚 `site/components/ContactFooter.astro` 提供微信和支付宝打赏二维码。
+
+## 历史版本（2026-10-28）
 
 EchoSpace 是 Astro 静态个人主页。源码入口为 `site/pages/index.astro`，样式为 `site/styles/home.css`，Three.js 六面盒子与按需加载的 Tone.js 互动位于 `site/scripts/box.js`，进场与矩阵代码雨位于 `site/scripts/effects.js`。Banner 只展示可拖动的立体盒子：正面为信号收集游戏，四个侧面连接博客、AI 资讯、GitHub 和开源项目，背面为个人介绍。下方提供选面按钮和直接链接。主页引导访问 `blog.echohaoran.top`、`news.echohaoran.top` 与 GitHub。公开身份为 EchoHaoRan，各平台媒体账号统一使用「AI喵实验室」；公开介绍聚焦创作方向，不包含个人敏感信息。
 

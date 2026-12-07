@@ -1,0 +1,16 @@
+---
+interface Props {
+  projects: { title: string; description: string; icon: string; href: string }[];
+}
+const { projects } = Astro.props;
+---
+<div class="pinned-cards">
+  {projects.map(({ title, description, icon, href }) => (
+    <a class="pinned-card" href={href}>
+      <img src={`/project-icons/${icon}`} width="32" height="32" alt="" />
+      <span class="arrow" aria-hidden="true">↗</span>
+      <strong>{title}</strong>
+      <span class="description">{description}</span>
+    </a>
+  ))}
+</div>
