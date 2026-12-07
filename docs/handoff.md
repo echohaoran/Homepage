@@ -1,6 +1,6 @@
 # 当前交接（2026-10-28）
 
-主页已切换到 `site/`，运行 `npm run dev` 开发、`npm run build` 生成纯静态 `dist/`。生产环境实际使用 Cloudflare Worker `terminal-blog` 的 Git 构建，生产分支为 `main`，构建命令为 `npm run build`，部署命令为 `npx wrangler deploy --assets ./dist --name terminal-blog --compatibility-date 2026-08-14`。旧 `/posts/*` 和 `/rss.xml` 通过 `site/public/_redirects` 跳转至博客首页。
+主页已切换到 `site/`，运行 `npm run dev` 开发、`npm run build` 生成纯静态 `dist/`。生产环境使用 Cloudflare Pages 项目 `homepage`，连接 `echohaoran/Homepage` 的 `main` 分支，构建命令为 `npm run build`，输出目录为 `dist`。正式域名为 `echohaoran.top`，默认地址为 `homepage-4cu.pages.dev`。旧 `/posts/*` 和 `/rss.xml` 通过 `site/public/_redirects` 跳转至博客首页。
 
 2026-10-28 已将页面与联系方式页脚发布至 `https://echohaoran.top`；内容提交 `4e71127` 的 Cloudflare 版本 `52fa92e9` 状态为就绪，线上主页、Shell、图标、收款二维码及旧路径跳转均已验证。原生产版本 `d5d6d28d` 保留在 Cloudflare 部署历史中，可用于回滚。
 
@@ -60,7 +60,7 @@ Verified `https://echohaoran.top` after its root-domain binding: its welcome scr
 
 Cloudflare Pages uses `npm install` without a committed platform-specific lockfile, ensuring the correct Linux Rollup optional binary is installed.
 
-Cloudflare Workers Git builds must deploy the already generated `dist` directory with `npx wrangler deploy --assets ./dist --name terminal-blog --compatibility-date 2026-08-14`. Do not use the auto-detected Astro deploy command: it runs a second local-content build after `npm run build` and produces an empty article collection.
+Cloudflare Pages builds the `main` branch with `npm run build` and publishes `dist`.
 
 Production verification on 2026-08-14 passed after this fix: `echohaoran.top` shows the 10 recent article titles, the `./searXNG` link, and `cd 文章` → `ls` renders source-backed articles with `下一页 → (10/600)`.
 

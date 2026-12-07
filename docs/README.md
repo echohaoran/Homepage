@@ -1,6 +1,6 @@
 # 当前版本：EchoSpace 个人主页
 
-当前首页通过 Three.js 立体盒子提供博客、AI-News、GitHub 等导航和信号收集互动。收集五个信号可进入支持 `ls`、`cat`、`cd`、`cd ~` 和 Tab 补全的 Shell。背景音乐和按钮音效使用 Tone.js，默认关闭，用户主动开启后才加载；主页与 Shell 都可静音。Astro 静态构建使用 `site/`，不再拉取文章内容。生产环境使用 Cloudflare Worker 的 Git 构建：`npm run build` 后通过 `npx wrangler deploy --assets ./dist --name terminal-blog --compatibility-date 2026-08-14` 发布。旧文章与 RSS 路径通过 `site/public/_redirects` 跳转至博客首页。
+生产环境使用 Cloudflare Pages 项目 `homepage`，连接 `echohaoran/Homepage` 的 `main` 分支，构建命令为 `npm run build`，输出目录为 `dist`。正式域名为 `echohaoran.top`，默认地址为 `homepage-4cu.pages.dev`。旧文章与 RSS 路径通过 `site/public/_redirects` 跳转至博客首页。
 
 以下是旧博客的历史文档，不代表当前首页功能或构建方式。
 
@@ -29,7 +29,7 @@ Both development and production use sparse Git checkout to download only `src/co
 
 When `my-blog` changes, its GitHub Actions workflow sends a repository-dispatch event to this repository. The resulting empty commit triggers Cloudflare Pages through the connected `main` branch. Configure `TERMINAL_BLOG_DISPATCH_TOKEN` in `my-blog` as a fine-grained GitHub token with **Contents: Read and write** on `echohaoran/Terminal-Blog`.
 
-Cloudflare Workers Git-build settings: production branch `main`, build command `npm run build`, and deploy command `npx wrangler deploy --assets ./dist --name terminal-blog --compatibility-date 2026-08-14`. Add `MY_BLOG_READ_TOKEN` in **Settings → Environment variables** only when needed; never commit it. The project intentionally omits a platform-specific lockfile so Cloudflare installs the compatible Linux Rollup binary.
+Cloudflare Pages builds the `main` branch with `npm run build` and publishes `dist`.
 
 On first visit, the homepage presents a simulated Linux boot/welcome sequence. Double-press Enter, click “进入”, or click anywhere on the page to open the terminal blog for the current browser session. This is a visual interaction, not server-side authentication.
 
