@@ -1,34 +1,9 @@
 ---
-interface Props { image?: string; emails?: { label: string; address: string }[]; label: string; summaryClass?: string; name?: string }
-const { image, emails, label, summaryClass, name } = Astro.props;
+interface Props { id: string; label: string }
+const { id, label } = Astro.props;
 ---
-<details class="qr-disclosure" name={name}>
-  <summary class={summaryClass}><slot /></summary>
-  {image && <img class="qr-image" src={`/footer-assets/${image}`} alt={`${label}二维码`} loading="lazy" />}
-  {emails && <ul class="email-panel">{emails.map(({ label, address }) => (
-    <li><a href={`mailto:${address}`}><strong>{label}</strong><span>{address}</span></a></li>
-  ))}</ul>}
-</details>
-<script>
-  document.querySelectorAll<HTMLDetailsElement>('.qr-disclosure').forEach((method) => {
-    const trigger = method.querySelector('summary')!;
-    method.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse') method.open = true;
-    });
-    method.addEventListener('pointerleave', (event) => {
-      if (event.pointerType === 'mouse' && !method.querySelector(':focus-visible')) method.open = false;
-    });
-    trigger.addEventListener('focus', () => {
-      if (trigger.matches(':focus-visible')) method.open = true;
-    });
-    method.addEventListener('focusout', (event) => {
-      if (!(event.relatedTarget instanceof Node && method.contains(event.relatedTarget))) method.open = false;
-    });
-    method.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        trigger.focus();
-        method.open = false;
-      }
-    });
-  });
-</script>
+<div popover="auto" id={id} class="contact-panel" role="dialog" aria-label={label}>
+  <h3>{label}</h3>
+  <button class="close" aria-label="关闭" popovertarget={id} popovertargetaction="hide">×</button>
+  <img src={`/footer-assets/${id}.png`} alt={`${label}二维码`} width="300" height="300" loading="lazy" />
+</div>

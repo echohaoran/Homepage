@@ -1,5 +1,11 @@
 # 当前项目上下文
 
+主页为 `site/` 下的 Astro 静态个人联系页。`site/pages/index.astro` 中的 `channels` 和 `emails` 统一维护顶部导航及联系区的信息。`QrDisclosure.astro` 和 `ContactFooter.astro` 分别提供公众号、QQ 群二维码及邮箱弹层。无作品区、短片或赞赏入口。
+
+`site/components/Skyline.astro` 分层绘制天台与围巾，`site/scripts/home.js` 处理手机菜单、动效开关和场景切换。`site/styles/home.css` 管理响应式布局与减少动态效果偏好。`site/public/` 中的 `moonrise`、`sundown`、`orbit` 和 `rooftop` 是原创横屏与 `-portrait` 竖屏插画，`portrait.webp` 是原头像的优化版本。静态部署约定未变。
+
+## 上一版：项目目录
+
 汪多多是只猫 · 个人项目导航使用 Astro 静态渲染，入口为 `site/pages/index.astro`，排版位于 `site/styles/home.css`。Hero 与项目目录之间的独立置顶导航以带 favicon 的卡片展示 LQD Linux 快速部署、个人技术博客和 Github。目录还包含 Gitee、CNB、小红书与微信公众号。邮箱和 QQ 群也在项目目录中。页脚 `site/components/ContactFooter.astro` 提供微信和支付宝打赏二维码。
 
 生产环境使用 Cloudflare Pages 项目 `homepage`，连接 `echohaoran/Homepage` 的 `main` 分支，构建命令为 `npm run build`，输出目录为 `dist`。正式域名为 `echohaoran.top`，默认地址为 `homepage-4cu.pages.dev`。

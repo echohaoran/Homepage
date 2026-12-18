@@ -1,28 +1,23 @@
 ---
 import '../styles/home.css';
-import PinnedProjects from '../components/PinnedProjects.astro';
 import ContactFooter from '../components/ContactFooter.astro';
-
+import Skyline from '../components/Skyline.astro';
 import QrDisclosure from '../components/QrDisclosure.astro';
-const pinnedProjects = [
-  { title: 'LQDlinux快速部署', description: '打开 Linux 快速部署工具。', icon: 'lqd.png', href: 'https://echohaoran.github.io/lqd/' },
-  { title: '个人技术博客', name: 'Blog', description: 'Linux、自托管与日常开发笔记。', icon: 'blog.png', href: 'https://blog.echohaoran.top/' },
-  { title: 'Github', description: '查看我的个人主页、代码仓库与开源贡献。', icon: 'github.png', href: 'https://github.com/echohaoran' },
+const channels = [
+  { title: '微信公众号', icon: 'wechat.png', qr: 'wechat-public' },
+  { title: 'QQ 群', icon: 'qq.ico', qr: 'qq-group' },
+  { title: '小红书', icon: 'rednote.ico', href: 'http://xhslink.com/m/8eqzBqQl4f' },
+  { title: 'GitHub', icon: 'github.png', href: 'https://github.com/echohaoran' },
+  { title: 'Gitee', icon: 'gitee.ico', href: 'https://gitee.com/echohaoran' },
+  { title: 'CNB', icon: 'cnb.ico', href: 'https://cnb.cool/u/echohaoran' },
 ];
-const projects = [
-  { title: 'Gitee', description: '访问我的码云主页。', icon: 'gitee.ico', href: 'https://gitee.com/echohaoran' },
-  { title: 'CNB', description: '访问我的云原生构建平台主页。', icon: 'cnb.ico', href: 'https://cnb.cool/u/echohaoran' },
-  { title: '小红书', name: 'Rednote', description: '浏览 AI喵实验室的笔记。', icon: 'rednote.ico', href: 'http://xhslink.com/m/8eqzBqQl4f' },
-  { title: '微信公众号', name: 'WeChat', description: '扫码关注 AI喵实验室。', icon: 'wechat.png', qr: 'wechat-public.png' },
-  { title: 'QQ 群', description: '扫码加入群聊，交流技术与工具。', icon: 'qq.ico', qr: 'qq-group.png' },
-  { title: '电子邮箱', name: 'Email', description: '按联系事项选择邮箱。', icon: 'email.svg', emails: [
-    { label: '商务合作', address: 'whr2211204@outlook.com' },
-    { label: '问题反馈', address: 'echowang5418@Outlook.com' },
-    { label: '个人邮箱', address: 'echohaoran@gmail.com' },
-  ] },
+const emails = [
+  { label: '个人邮箱', address: 'echohaoran@gmail.com' },
+  { label: '商务合作', address: 'whr2211204@outlook.com' },
+  { label: '问题反馈', address: 'echowang5418@Outlook.com' },
 ];
 const title = '汪多多是只猫';
-const description = '汪多多是只猫的技术博客、代码托管平台与社交账号。';
+const description = `${title}（EchoHaoRan）的个人联系方式：个人邮箱、商务合作、问题反馈、微信公众号、QQ 群与社交账号。`;
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -36,39 +31,79 @@ const description = '汪多多是只猫的技术博客、代码托管平台与�
     <meta property="og:url" content="https://echohaoran.top/" />
     <link rel="canonical" href="https://echohaoran.top/" />
     <link rel="icon" type="image/png" sizes="64x64" href="/cat-portrait-icon.png" />
+    <meta property="og:image" content="https://echohaoran.top/share.jpg" />
+    <meta property="og:image:alt" content="系着红围巾的猫坐在天台，望向月光下的城市与流星" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
   </head>
   <body>
-    <a class="skip" href="#projects">跳到项目目录</a>
-    <header>
-      <a class="wordmark" href="/">{title}</a>
-      <nav aria-label="主导航"><a href="#pinned">置顶导航</a><a href="#projects">项目目录</a><a href="#support">打赏</a></nav>
+    <a class="skip" href="#contact">跳到联系方式</a>
+    <header class="masthead">
+      <a class="brand" href="#home" aria-label={`${title}，返回首页`}>
+        <svg viewBox="0 0 44 40" aria-hidden="true" fill="currentColor">
+          <path fill-rule="evenodd" d="M3 2Q3 -1 6 1L16 8Q22 6 28 8L38 1Q41 -1 41 2V22C41 43 3 43 3 22ZM11 18v5a2 2 0 0 0 4 0v-5a2 2 0 0 0-4 0m18 0v5a2 2 0 0 0 4 0v-5a2 2 0 0 0-4 0M20 24l2 3 2-3Z"/>
+        </svg>
+        Echo<span>.</span>
+      </a>
+      <button class="menu-toggle" aria-label="主菜单" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+      <nav id="navigation" aria-label="个人联系方式">
+        <button popovertarget="contact-email">电子邮箱</button>
+        {channels.map(({ title, href, qr }) => href
+          ? <a href={href}>{title}</a>
+          : <button popovertarget={qr}>{title}</button>
+        )}
+      </nav>
     </header>
     <main>
-      <section class="hero" aria-labelledby="name">
-        <div><h1 id="name">汪多多<span>是只猫</span></h1><p>个人项目导航 <span lang="en">/ Personal index</span></p></div>
-        <img class="hero-portrait" src="/cat-portrait.jpg" width="1254" height="1254" alt="戴金色圆框墨镜的虎斑猫" />
+      <section class="hero" id="home" aria-labelledby="name">
+        <Skyline />
+        <div class="identity">
+          <h1 id="name">
+            <span class="sr-only">EchoHaoRan · </span>
+            <svg viewBox="0 0 584 203" class="name-art" aria-hidden="true" fill="currentColor" fill-rule="evenodd">
+              <path d="M3 3H77V23H27V37H72V56H27V71H78V91H3Z M176 23L158 36C144 12 111 21 111 47C111 74 144 81 159 58L177 71C151 111 86 95 86 47C86 0 148 -18 176 23Z M188 3H212V36H244V3H268V91H244V57H212V91H188Z"/>
+              <path fill="var(--ice)" d="M280 46L280 1L303 8C318 -2 338 -2 353 8L376 1V46C376 109 280 109 280 46ZM305 47C305 80 351 80 351 47C351 14 305 14 305 47Z"/>
+              <path d="M3 111H27V144H59V111H83V199H59V165H27V199H3Z M92 199L129 110H153L191 199H165L159 183H123L117 199ZM130 164H152L141 135Z M193 155C193 93 289 93 289 155C289 217 193 217 193 155ZM218 155C218 188 264 188 264 155C264 122 218 122 218 155Z M302 111H346C391 111 394 156 368 169L389 199H360L342 173H326V199H302ZM326 131V154H344C362 154 362 131 344 131Z"/>
+              <path fill="var(--ice)" d="M390 199L427 110H451L489 199H463L457 183H421L415 199ZM428 164H450L439 135Z"/>
+              <path d="M498 111H520L557 158V111H581V199H560L522 150V199H498Z"/>
+            </svg>
+            <span class="alias">{title}</span>
+          </h1>
+          <p>写代码，搭服务，记录 Linux 与自托管实践。</p>
+          <a class="cut" href="#contact">联系我 <span aria-hidden="true">↓</span></a>
+        </div>
+        <a class="scroll-cue" href="#contact" aria-label="下滑查看联系方式"><span></span></a>
+        <button class="motion" aria-label="暂停背景动画" title="暂停背景动画">
+          <svg viewBox="0 0 18 18" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 2H7V16H4ZM11 2H14V16H11Z"/><path d="M3 2L16 9L3 16Z"/></svg>
+        </button>
       </section>
-      <section id="pinned" aria-labelledby="pinned-title">
-        <h2 id="pinned-title">置顶导航</h2>
-        <PinnedProjects projects={pinnedProjects} />
-      </section>
-      <section id="projects" aria-labelledby="directory">
-        <h2 id="directory">项目目录 <small lang="en">Project index</small></h2>
-        <ol>{projects.map((project, index) => {
-          const Entry = project.href ? 'a' : QrDisclosure;
-          const props = !project.href
-            ? { image: project.qr, emails: project.emails, name: 'project-contact', label: project.title, summaryClass: 'project' }
-            : { href: project.href, class: 'project' };
-          return (
-          <li><Entry {...props}>
-            <span class="number" aria-hidden="true">0{index + 1}</span>
-            <strong><img class="project-icon" src={`/project-icons/${project.icon}`} width="24" height="24" alt="" />{project.title} {project.name && <small lang="en">{project.name}</small>}</strong>
-            <span class="description">{project.description}</span><span class="arrow" aria-hidden="true">{project.href ? '↗' : '⌄'}</span>
-          </Entry></li>
-        );})}</ol>
+      <section class="profile graph-paper" id="contact" aria-labelledby="contact-title">
+        <div class="portrait"><img src="/portrait.webp" width="800" height="800" alt="戴金色圆框墨镜的虎斑猫" loading="lazy" /></div>
+        <div class="bio">
+          <p class="eyebrow" lang="en">Contact</p>
+          <h2 id="contact-title">联系 <span>EchoHaoRan</span></h2>
+          <div class="addresses">
+            {emails.map(({ label, address }) => (
+              <a href={`mailto:${address}`}><strong>{label}</strong><span>{address}</span></a>
+            ))}
+          </div>
+          <p>在微信公众号和小红书搜「AI喵实验室」，也能找到我。</p>
+          <div class="channels">
+            {channels.map(({ title, icon, href, qr }) => {
+              const Entry = href ? 'a' : 'button';
+              return <Entry class="channel" href={href} popovertarget={qr}>
+                <img src={`/project-icons/${icon}`} width="22" height="22" alt="" />
+                {title}<span aria-hidden="true">{href ? '↗' : '＋'}</span>
+              </Entry>;
+            })}
+          </div>
+        </div>
       </section>
     </main>
-    <ContactFooter />
+    {channels.map(({ title, qr }) => qr && <QrDisclosure id={qr} label={title} />)}
+    <ContactFooter {emails} />
+    <script>
+      import '../scripts/home.js';
+    </script>
   </body>
 </html>

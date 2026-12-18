@@ -1,6 +1,6 @@
-# 汪多多是只猫 · 个人项目导航
+# 汪多多是只猫 · 个人联系方式
 
-瑞士风格的静态项目目录，提供技术博客、GitHub、Gitee、CNB、小红书和微信公众号。站点由 Astro 静态构建，不需要拉取文章内容或任何服务端密钥。
+以原创天台动画开场的个人联系页。首屏可切换月升、落日、星环。导航直接提供邮箱、微信公众号、QQ 群、小红书、GitHub、Gitee 和 CNB 个人主页入口；「联系我」区域列出个人邮箱、商务合作和问题反馈地址。站点由 Astro 静态构建，不需要拉取文章内容或任何服务端密钥。
 
 ```bash
 npm install
@@ -10,7 +10,7 @@ npm run build
 
 生产环境使用 Cloudflare Pages 项目 `homepage`，连接 `echohaoran/Homepage` 的 `main` 分支，构建命令为 `npm run build`，输出目录为 `dist`。正式域名为 `echohaoran.top`，默认地址为 `homepage-4cu.pages.dev`。旧 `/posts/*` 和 `/rss.xml` 路径重定向到博客首页。
 
-当前源码入口为 `site/pages/index.astro`，联系方式位于 `site/components/ContactFooter.astro`，样式位于 `site/styles/home.css`。下方保留旧版项目说明作为历史记录；其内容源和构建方式不再适用于当前主页。
+页面和链接数据位于 `site/pages/index.astro`，交互位于 `site/scripts/home.js`，样式位于 `site/styles/home.css`。二维码与邮箱弹层分别位于 `site/components/QrDisclosure.astro` 和 `site/components/ContactFooter.astro`。下方保留旧版项目说明作为历史记录；其内容源和构建方式不再适用于当前主页。
 
 ---
 

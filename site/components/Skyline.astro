@@ -1,0 +1,38 @@
+---
+const scenes = [
+  { id: 'moonrise', name: '月升', path: 'M20 14A9 9 0 0 1 10 3A9 9 0 1 0 20 14Z' },
+  { id: 'sundown', name: '落日', path: 'M2 16H22M5 20H19M6 16a6 6 0 1 1 12 0M12 2V5M3 6L5 8M21 6L19 8' },
+  { id: 'orbit', name: '星环', path: 'M5 12a7 7 0 1 1 14 0a7 7 0 1 1-14 0M5 12Q-4 21 12 15T19 8' },
+];
+---
+<div class="stage" aria-hidden="true">
+  <picture class="horizon">
+    <source media="(max-aspect-ratio: 4/5)" srcset="/moonrise-portrait.webp" />
+    <img src="/moonrise.webp" alt="" fetchpriority="high" width="2880" height="1620" />
+  </picture>
+  <div class="sky"><i></i><i></i><i></i></div>
+  <div class="foreground">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="/rooftop-portrait.webp" />
+      <img src="/rooftop.webp" width="2880" height="1620" alt="" fetchpriority="high" />
+    </picture>
+    <svg class="scarf" viewBox="0 -330 430 210" fill="none">
+      <defs>
+        <linearGradient id="silk" x1="0" y1="1" x2=".3" y2="0">
+          <stop stop-color="#ca2041"/><stop offset=".56" stop-color="#ff6046"/><stop offset="1" stop-color="#ffe49b"/>
+        </linearGradient>
+      </defs>
+      <path class="ribbon" d="M30 -196C140 -285 214 -118 330 -170L306 -156L338 -143C216 -110 138 -230 36 -178Z" fill="#fd6943"/>
+      <path class="silk" d="M21 -206C133 -312 197 -151 301 -241Q352 -285 419 -258Q363 -257 330 -225L375 -236C278 -166 268 -151 168 -192Q89 -225 38 -173Z" fill="url(#silk)" stroke="#ffac71" stroke-width="1.2"/>
+    </svg>
+  </div>
+  <div class="sparks">{Array.from({length: 16}, (_, i) => <i style={`--n:${i};--x:${(i * 43 + 3) % 100}%;--y:${(i * 19 + 8) % 90}%`} />)}</div>
+</div>
+<div class="scene-picker" role="group" aria-label="切换天台风景">
+  {scenes.map(({ id, name, path }, i) => (
+    <button data-scene={id} aria-label={name} aria-pressed={i === 0 ? 'true' : 'false'}>
+      <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none" aria-hidden="true"><path d={path} /></svg>
+      <span>{name}</span>
+    </button>
+  ))}
+</div>
