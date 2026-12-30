@@ -1,8 +1,8 @@
 # 当前项目上下文
 
-主页为 `site/` 下的 Astro 静态个人联系页。`site/pages/index.astro` 中的 `channels` 和 `emails` 统一维护顶部导航及联系区的信息。`QrDisclosure.astro` 和 `ContactFooter.astro` 分别提供公众号、QQ 群二维码及邮箱弹层。无作品区、短片或赞赏入口。
+主页为 `site/` 下的 Astro 静态个人品牌门面与三站导流页，遵循共享 miHoYo OpenDesign 设计令牌（雾白画布、6px 圆角、2px 交互蓝选中描边、`#141820` 黑底页脚）。统一顶部导航连接首页、`blog.echohaoran.top` 与 `ai.echohaoran.top`。
 
-`site/components/Skyline.astro` 分层绘制天台与围巾，`site/scripts/home.js` 处理手机菜单、动效开关和场景切换。`site/styles/home.css` 管理响应式布局与减少动态效果偏好。`site/public/` 中的 `moonrise`、`sundown`、`orbit` 和 `rooftop` 是原创横屏与 `-portrait` 竖屏插画，`portrait.webp` 是原头像的优化版本。静态部署约定未变。
+`site/pages/index.astro` 维护导航、三大切换板块、邮箱、服务范围与社交渠道数据。`site/scripts/home.js` 处理移动端汉堡菜单和无障碍标签切换（无 JS 时全部板块顺序展开）。`QrDisclosure.astro` 提供公众号与 QQ 群二维码弹层，`ContactFooter.astro` 提供黑底三站页脚。`site/styles/home.css` 管理响应式布局与减少动态效果偏好；原创天台插画、猫咪头像、`project-icons/` 和 `footer-assets/` 继续复用，静态部署约定未变。
 
 ## 上一版：项目目录
 

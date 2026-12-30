@@ -1,0 +1,19 @@
+# 汪多多是只猫 (EchoHaoRan)
+
+> 汪多多是只猫（英文名 EchoHaoRan，内容品牌「AI 喵实验室」）是一位专注 AI Agent、Linux 本地部署、虚拟化与自动化实战的独立开发者与技术创作者。主站 https://echohaoran.top/ 采用 1:1 实体 CD 盒 3D 交互呈现个人介绍、博客跳转、AI 广场跳转、联系方式与开发项目五大板块，支持中英双语与明暗双主题。
+
+## 三站分工与核心站点
+- [EchoHaoRan 个人主站](https://echohaoran.top/): 个人门面与总入口，包含个人介绍、友链矩阵、联系方式及开发项目的 3D 实体 CD 展示。
+- [EchoBlog 博客](https://blog.echohaoran.top/): 80+ 篇可直接复现的实操教程，涵盖 Linux、Docker、PVE 虚拟化、Ollama 本地大模型与 OpenClaw Agent 部署排错。
+- [EchoNote](https://note.echohaoran.top/): EchoNote AI 笔记与 3D 笔记本站（https://note.echohaoran.top/），收录 AI 笔记、知识库与实用内容。
+
+## 代表开源项目
+- [lqd](https://github.com/echohaoran/lqd): Linux 一键部署 AI Agent CLI 与开发环境的脚本工具，集成镜像、环境检测与常用软件快速安装。
+- EchoSpace Homepage (https://echohaoran.top/): 实体 CD 盒 3D 唱片架个人主页，带撕塑封、翻封底与掀盖交互。
+
+## 联系方式与社区
+- 商务合作 / 付费代部署排错 / 商单咨询: whr2211204@outlook.com
+- 个人邮箱: echohaoran@gmail.com
+- 问题反馈: echowang5418@Outlook.com
+- 代码托管: GitHub https://github.com/echohaoran · Gitee https://gitee.com/echohaoran · CNB https://cnb.cool/u/echohaoran
+- 社区媒体: 小红书「AI 喵实验室」http://xhslink.com/m/8eqzBqQl4f · 微信公众号「AI 喵实验室」· QQ 群交流

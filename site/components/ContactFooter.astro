@@ -1,15 +1,24 @@
 ---
-interface Props { emails: { label: string; address: string }[] }
-const { emails } = Astro.props;
+const year = new Date().getFullYear();
+const siteLinks = [
+  { label: '首页', href: 'https://echohaoran.top/' },
+  { label: '教程与文案', href: 'https://blog.echohaoran.top/' },
+  { label: 'EchoNote', href: 'https://note.echohaoran.top/' },
+];
 ---
-<div popover="auto" id="contact-email" class="contact-panel" role="dialog" aria-label="电子邮箱">
-  <h3>电子邮箱</h3>
-  <button class="close" aria-label="关闭" popovertarget="contact-email" popovertargetaction="hide">×</button>
-  {emails.map(({ label, address }) => (
-    <a href={`mailto:${address}`}><strong>{label}</strong>{address}</a>
-  ))}
-</div>
-<footer>
-  <p lang="en">Design by echowang</p>
-  <a href="#home">回到顶部 ↑</a>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>汪多多是只猫 <span>Echo.</span></strong>
+      <p>记录 AI Agent、本地部署与自动化实战，把踩过的坑整理成可复用的作业。</p>
+    </div>
+    <nav class="footer-nav" aria-label="三站导航">
+      {siteLinks.map(({ label, href }) => <a href={href}>{label}</a>)}
+      <a href="#contact">联系与合作</a>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {year} 汪多多是只猫 · EchoHaoRan. All rights reserved.</p>
+    <a href="#home">回到顶部 ↑</a>
+  </div>
 </footer>
