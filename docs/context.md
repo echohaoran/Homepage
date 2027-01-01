@@ -4,8 +4,8 @@
 
 - 页面结构抽离至共享组件 `site/components/HomePage.astro`（`locale="zh" | "en"`），由 `site/pages/index.astro`（`/`）与 `site/pages/en/index.astro`（`/en/`）分别静态直出。两页各自固定 `html lang` 与 `data-page-lang`，语言切换按钮与页脚语言链接在 `/` 与 `/en/` 之间真实跳转，并同步 `localStorage.echo_lang` 供舞台内文案使用。
 - `<head>` 注入 Cloudflare Web Analytics beacon（`spa: true`，无 Cookie 弹窗），声明完整 `title` / `description` / OG / Twitter / JSON-LD，以及互相指向的 `hreflang="zh-CN"`、`hreflang="en"`、`hreflang="x-default"`。
-- 首屏保留 Three.js 透明亚克力 1:1 CD 舞台，左侧叠加静态 HTML 价值主张卡（`<h1>`、一句话定位、84 / 1,062 / 23 数据条、EchoBlog 与 EchoNote 高对比 CTA）；宽屏（`>=1120px`）相机取景左移，移动端 CD 下移避让文案卡；翻开封底时封底面板与左侧文案卡互不遮挡。
-- 舞台下方新增静态渲染的三站矩阵导流区：EchoBlog（含 uv、CheeseDB、127.0.0.1 等真实精选长文）与 EchoNote（1,062 条 AGI 目录词条、23 个免费本地工具、远程 MCP `/mcp`），外链统一带 `utm_source=echohome`。`sitemap.xml` 收录 `/` 与 `/en/` 并附 `xhtml:link` 语言互指，`robots.txt` 与 `llms.txt` 同步更新。
+- 视觉层保持 EchoHome 纯粹的居中 Three.js 透明亚克力 1:1 CD 舞台（已撤除首屏左侧价值主张文案卡、84/1,062/23 数字条与 CTA、顶部新增胶囊导航、下方三站矩阵与底部大页脚），相机与封底翻开定位回归 `abfa512` 的纯居中取景，适配桌面/移动与明暗主题。页面正文仅保留 1 个 1×1 `sr-only` 单行 `<h1>`（无段落与链接列表、无 `display:none` 隐藏文案），底部原语言按钮 `#lang-toggle` 真实跳转 `/` ↔ `/en/`。
+- 白帽 SEO/GEO 由 `<head>` 元信息、完整 JSON-LD（`Person` + `WebPage` + `WebSite` + `ItemList`，写明 84 篇技术文章 / 1,062 条 AI 词条 / 23 个在线工具，并附 EchoBlog 代表长文、EchoNote `/tools/`、`/mcps/` 与 `/mcp` 真实 URL）、`sitemap.xml`（含 `/` 与 `/en/` 及 `xhtml:link` 语言互指）、`robots.txt`（放行 OAI-SearchBot / GPTBot / ClaudeBot / PerplexityBot 等）与 `llms.txt` 承载。
 
 主页为 `site/` 下的 Astro 静态个人品牌门面与三站导流页，遵循共享 miHoYo OpenDesign 设计令牌（雾白画布、6px 圆角、2px 交互蓝选中描边、`#141820` 黑底页脚）。统一顶部导航连接首页、`blog.echohaoran.top` 与 `ai.echohaoran.top`。
 

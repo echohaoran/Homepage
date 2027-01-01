@@ -599,9 +599,7 @@ function updateCameraFraming() {
   const h = stage.clientHeight || window.innerHeight;
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
-  const targetPx = w >= 1120
-    ? Math.min(h * 0.58, w * 0.34, 500)
-    : Math.min(h * (w <= 1080 ? 0.44 : 0.6), w * (w <= 640 ? 0.72 : 0.5));
+  const targetPx = Math.min(h * 0.6, w * (w <= 640 ? 0.74 : 0.5));
   const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   baseCamZ = (2.2 * h) / (2 * targetPx * tanHalf);
   renderer.setSize(w, h, false);
@@ -644,24 +642,14 @@ function shelfTarget(i) {
     const dist = Math.max(2, baseCamZ - zPos);
     const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const pxPerUnit = (stage.clientHeight || 700) / (2 * dist * tanHalf);
-    const wStage = stage.clientWidth || 900;
-    const wide = wStage >= 1120;
-    const targetSquarePx = wide
-      ? Math.min((stage.clientHeight || 700) * 0.8, wStage * 0.46, 560)
-      : Math.min((stage.clientHeight || 700) * 0.62, wStage * 0.86, 540);
+    const targetSquarePx = Math.min((stage.clientHeight || 700) * 0.82, (stage.clientWidth || 900) * 0.86, 580);
     const sc = targetSquarePx / (2.2 * pxPerUnit);
-    return { x: wide ? 0 : 0, y: wide ? 0 : -0.42, z: zPos, ry: 0, s: sc, m: 0 };
+    return { x: 0, y: 0, z: zPos, ry: 0, s: sc, m: 0 };
   }
   if (retreat) return { x: off * 4.6, y: -0.15, z: -3.6, ry: -off * 0.5, s: 0.7, m };
-  if (m === 0) {
-    const wStage = stage.clientWidth || 900;
-    const idleY = wStage <= 640 ? -0.85 : wStage <= 1080 ? -0.65 : 0;
-    return { x: 0, y: idleY, z: 0, ry: 0, s: 1, m: 0 };
-  }
+  if (m === 0) return { x: 0, y: 0, z: 0, ry: 0, s: 1, m: 0 };
   const probe = hoveredIdx === i ? 0.26 : 0;
-  const wStage = stage.clientWidth || 900;
-  const nbY = wStage <= 640 ? -0.88 : wStage <= 1080 ? -0.68 : -0.04;
-  return { x: off * neighborX, y: nbY, z: -1.45 + probe, ry: -off * 0.49, s: 0.88, m };
+  return { x: off * neighborX, y: -0.04, z: -1.45 + probe, ry: -off * 0.49, s: 0.88, m };
 }
 
 function update3D(now, dt) {
@@ -758,16 +746,15 @@ function update3D(now, dt) {
   const targetEl = reading ? 0 : 5.5 * Math.PI / 180;
   curAz += (targetAz - curAz) * 0.07;
   curEl += (targetEl - curEl) * 0.07;
-  const wStage = stage.clientWidth || window.innerWidth;
   const targetCamZ = baseCamZ + (reading ? 0 : 0.35) - (launching ? 0.7 : 0);
   camera.position.z += (targetCamZ - camera.position.z) * 0.1;
   const cdist = camera.position.z;
   camera.position.x = cdist * Math.sin(curAz) * Math.cos(curEl);
   camera.position.y = cdist * Math.sin(curEl);
+  // Keep true distance along view ray: use spherical placement
   const radius = targetCamZ;
-  const lookX = wStage >= 1120 ? -1.38 : 0;
-  camera.position.set(lookX + radius * Math.sin(curAz) * Math.cos(curEl), radius * Math.sin(curEl), radius * Math.cos(curAz) * Math.cos(curEl));
-  camera.lookAt(lookX, 0, 0);
+  camera.position.set(radius * Math.sin(curAz) * Math.cos(curEl), radius * Math.sin(curEl), radius * Math.cos(curAz) * Math.cos(curEl));
+  camera.lookAt(0, 0, 0);
   camera.updateMatrixWorld();
 
   syncSidebCss3D();
@@ -1076,9 +1063,6 @@ stage?.addEventListener('click', e => {
 let wheelLock = 0;
 window.addEventListener('wheel', e => {
   if (flipped !== null || sidebShown || busy) return;
-  if (window.scrollY > 40) return;
-  if (!e.target.closest('#webgl-stage, .side-arrow, .stage-footer')) return;
-  if (e.target.closest('.hero-value-card, .top-site-nav')) return;
   const now = Date.now();
   if (now - wheelLock < 720) return;
   const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
@@ -1095,7 +1079,6 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (busy || flipped !== null || sidebShown) return;
-  if (window.scrollY > 80) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
   else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
@@ -1139,12 +1122,6 @@ function applyTheme(theme, persist = false) {
 
 document.getElementById('lang-toggle')?.addEventListener('click', () => {
   try { localStorage.setItem('echo_lang', pageLocale === 'zh' ? 'en' : 'zh'); } catch (e) {}
-});
-document.querySelectorAll('.top-lang-link, .site-footer-langs a').forEach(link => {
-  link.addEventListener('click', () => {
-    const targetLang = link.getAttribute('hreflang') === 'en' ? 'en' : 'zh';
-    try { localStorage.setItem('echo_lang', targetLang); } catch (e) {}
-  });
 });
 document.getElementById('theme-toggle')?.addEventListener('click', () => {
   applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
