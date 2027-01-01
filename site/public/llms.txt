@@ -1,19 +1,27 @@
-# 汪多多是只猫 (EchoHaoRan)
+# EchoHome — 汪多多是只猫 (EchoHaoRan)
 
-> 汪多多是只猫（英文名 EchoHaoRan，内容品牌「AI 喵实验室」）是一位专注 AI Agent、Linux 本地部署、虚拟化与自动化实战的独立开发者与技术创作者。主站 https://echohaoran.top/ 采用 1:1 实体 CD 盒 3D 交互呈现个人介绍、博客跳转、AI 广场跳转、联系方式与开发项目五大板块，支持中英双语与明暗双主题。
+> 汪多多是只猫（英文名 EchoHaoRan，内容品牌「AI 喵实验室」）是全栈工程师、AI 实战派与开源工具作者，专注 AI Agent、Linux 本地部署、虚拟化与自动化实战，把踩过的坑整理成版本写清、命令可复现的作业。
+
+## 语言版本 / Language Versions
+- [中文首页](https://echohaoran.top/): 中文主站，1:1 实体 CD 盒 3D 交互舞台 + 首屏价值主张 + 三站矩阵导流。
+- [English Homepage](https://echohaoran.top/en/): Independent English static edition with complete English h1, value proposition, featured articles and site-network links.
 
 ## 三站分工与核心站点
-- [EchoHaoRan 个人主站](https://echohaoran.top/): 个人门面与总入口，包含个人介绍、友链矩阵、联系方式及开发项目的 3D 实体 CD 展示。
-- [EchoBlog 博客](https://blog.echohaoran.top/): 80+ 篇可直接复现的实操教程，涵盖 Linux、Docker、PVE 虚拟化、Ollama 本地大模型与 OpenClaw Agent 部署排错。
-- [EchoNote](https://note.echohaoran.top/): EchoNote AI 笔记与 3D 笔记本站（https://note.echohaoran.top/），收录 AI 笔记、知识库与实用内容。
+- [EchoHome 个人主站](https://echohaoran.top/) ([English](https://echohaoran.top/en/)): 个人门面与总入口，Three.js 透明亚克力 1:1 CD 盒舞台，支持中英双语与明暗主题。
+- [EchoBlog 博客](https://blog.echohaoran.top/): 84 篇可直接复现的实操与实测长文，涵盖 Linux、Docker、PVE 虚拟化、uv/Python 工具链、CheeseDB 向量记忆与 AI Agent 部署排错。
+- [EchoNote](https://note.echohaoran.top/): 收录 1,062 条 Bot / Skill / MCP / Prompt 精选目录词条、23 个免登录浏览器本地交互工具，并提供远程 MCP 服务（https://note.echohaoran.top/mcp ，MCP 目录说明见 https://note.echohaoran.top/mcps/ ）。
+
+## 精选实测文章（EchoBlog）
+- [uv 0.13.9 预览支持 PEP 832 .venv 重定向文件：本机实测](https://blog.echohaoran.top/posts/2026-11-19-uv-venv-redirect)
+- [CheeseDB v0.3.0 本地实测：删掉来源，记忆跟着消失](https://blog.echohaoran.top/posts/2026-11-18-cheesedb-memory-recall)
+- [127.0.0.1:80 是什么？为什么本地能打开、发给朋友却打不开](https://blog.echohaoran.top/posts/2026-11-27-127-0-0-1-80-loopback-explained)
 
 ## 代表开源项目
 - [lqd](https://github.com/echohaoran/lqd): Linux 一键部署 AI Agent CLI 与开发环境的脚本工具，集成镜像、环境检测与常用软件快速安装。
-- EchoSpace Homepage (https://echohaoran.top/): 实体 CD 盒 3D 唱片架个人主页，带撕塑封、翻封底与掀盖交互。
+- EchoHome (https://echohaoran.top/): 基于 Astro 与 Three.js 的实体 CD 盒 3D 交互个人主页，开源代码见 https://github.com/echohaoran/Homepage 。
 
 ## 联系方式与社区
 - 商务合作 / 付费代部署排错 / 商单咨询: whr2211204@outlook.com
 - 个人邮箱: echohaoran@gmail.com
-- 问题反馈: echowang5418@Outlook.com
 - 代码托管: GitHub https://github.com/echohaoran · Gitee https://gitee.com/echohaoran · CNB https://cnb.cool/u/echohaoran
 - 社区媒体: 小红书「AI 喵实验室」http://xhslink.com/m/8eqzBqQl4f · 微信公众号「AI 喵实验室」· QQ 群交流

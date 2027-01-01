@@ -3,6 +3,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { CSS3DRenderer, CSS3DObject } from 'three/examples/jsm/renderers/CSS3DRenderer.js';
 
 const root = document.documentElement;
+const pageLocale = root.dataset.pageLang === 'en' ? 'en' : root.dataset.pageLang === 'zh' ? 'zh' : null;
 const shell = document.querySelector('.stage-shell');
 const stage = document.getElementById('stage');
 const canvas = document.getElementById('cd-canvas');
@@ -28,7 +29,10 @@ const albumData = [
   { id: 'contact', no: '04', zh: '个人联系方式一览', en: 'CONTACT & LINKS', cover: '/brand/cd-04-contact.webp', glow: '#f26c1c', action: 'flip', discTitle: 'CONTACT', discDomain: 'echohaoran.top' },
   { id: 'projects', no: '05', zh: '个人开发项目一览', en: 'PROJECTS & LAB', cover: '/brand/cd-05-projects.webp', glow: '#4ea1d9', action: 'flip', discTitle: 'PROJECTS', discDomain: 'github.com/echohaoran' },
 ];
-const jumpUrls = { blog: 'https://blog.echohaoran.top/', plaza: 'https://note.echohaoran.top/' };
+const jumpUrls = {
+  blog: 'https://blog.echohaoran.top/?utm_source=echohome',
+  plaza: 'https://note.echohaoran.top/?utm_source=echohome',
+};
 const jumpKeys = { 1: 'blog', 2: 'plaza' };
 
 let active = 0;
@@ -66,7 +70,7 @@ const dict = {
     tearing: '3D SHRINK-WRAP TEAR // 撕膜中',
     opening: 'JEWEL LID HINGE // 掀盖中',
     launchBlog: 'ENTERING ECHOBLOG // 博客跳转',
-    launchPlaza: 'LAUNCHING ECHONOTE // AI 笔记',
+    launchPlaza: 'LAUNCHING ECHONOTE // AGI 词条与工具',
     wechat: '微信公众号', qq: 'QQ 群',
   },
   en: {
@@ -75,8 +79,8 @@ const dict = {
     busyHint: 'Unwrapping & opening jewel case…',
     tearing: '3D SHRINK-WRAP TEAR // UNWRAPPING',
     opening: 'JEWEL LID HINGE // OPENING',
-    launchBlog: 'ENTERING ECHOBLOG // BLOG & TUTORIALS',
-    launchPlaza: 'LAUNCHING ECHONOTE // AI 笔记',
+    launchBlog: 'ENTERING ECHOBLOG // BLOG & ARTICLES',
+    launchPlaza: 'LAUNCHING ECHONOTE // AGI DIRECTORY & TOOLS',
     wechat: 'WeChat Official', qq: 'QQ Group',
   },
 };
@@ -254,8 +258,8 @@ function makeBackCoverTexture(data) {
 
 const tapeCopy = [
   { zhTitle: '个人介绍 · ABOUT ECHO', enTitle: 'ABOUT ECHO', zhSub: 'EchoHaoRan · AI Agent / 本地部署 / 具身探索', enSub: 'EchoHaoRan · AI Agent / Local Deployment / Embodied AI' },
-  { zhTitle: '博客跳转 · ECHOBLOG', enTitle: 'ECHOBLOG · TUTORIALS', zhSub: '80+ 篇 Linux / AI / 家庭实验室实操长文 · 点击开盖进入', enSub: '80+ Linux / AI / Homelab tutorials · Click to open lid' },
-  { zhTitle: 'EchoNote · AI 笔记', enTitle: 'EchoNote · AI NOTES', zhSub: 'EchoNote · AI 笔记 / 知识库 / 灵感 3D 笔记本', enSub: 'EchoNote · AI notes / knowledge 3D notebook' },
+  { zhTitle: '博客跳转 · ECHOBLOG', enTitle: 'ECHOBLOG · 84 ARTICLES', zhSub: '84 篇 Linux / AI / 家庭实验室实测长文 · 点击开盖进入', enSub: '84 hands-on Linux / AI tutorials · Click to open lid' },
+  { zhTitle: 'EchoNote · AGI 词条与工具', enTitle: 'ECHONOTE · AGI & TOOLS', zhSub: '1,062 条 AGI 词条 · 23 个免费工具 · 远程 MCP', enSub: '1,062 AGI entries · 23 free tools · Remote MCP' },
   { zhTitle: '联系方式 · CONTACT', enTitle: 'CONTACT & LINKS', zhSub: '三组邮箱 · 6 大社媒渠道 · 公众号/QQ 群二维码 · 点击翻背', enSub: '3 Emails · Social channels · WeChat / QQ QR codes · Flip' },
   { zhTitle: '开发项目 · PROJECTS', enTitle: 'PROJECTS & LAB', zhSub: 'lqd 开源工具 · 三站矩阵 · 代部署与合作服务 · 点击翻背', enSub: 'lqd open source · Site matrix · Deployment & services · Flip' },
 ];
@@ -595,7 +599,9 @@ function updateCameraFraming() {
   const h = stage.clientHeight || window.innerHeight;
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
-  const targetPx = Math.min(h * 0.6, w * (w <= 640 ? 0.74 : 0.5));
+  const targetPx = w >= 1120
+    ? Math.min(h * 0.58, w * 0.34, 500)
+    : Math.min(h * (w <= 1080 ? 0.44 : 0.6), w * (w <= 640 ? 0.72 : 0.5));
   const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   baseCamZ = (2.2 * h) / (2 * targetPx * tanHalf);
   renderer.setSize(w, h, false);
@@ -638,14 +644,24 @@ function shelfTarget(i) {
     const dist = Math.max(2, baseCamZ - zPos);
     const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const pxPerUnit = (stage.clientHeight || 700) / (2 * dist * tanHalf);
-    const targetSquarePx = Math.min((stage.clientHeight || 700) * 0.82, (stage.clientWidth || 900) * 0.86, 580);
+    const wStage = stage.clientWidth || 900;
+    const wide = wStage >= 1120;
+    const targetSquarePx = wide
+      ? Math.min((stage.clientHeight || 700) * 0.8, wStage * 0.46, 560)
+      : Math.min((stage.clientHeight || 700) * 0.62, wStage * 0.86, 540);
     const sc = targetSquarePx / (2.2 * pxPerUnit);
-    return { x: 0, y: 0, z: zPos, ry: 0, s: sc, m: 0 };
+    return { x: wide ? 0 : 0, y: wide ? 0 : -0.42, z: zPos, ry: 0, s: sc, m: 0 };
   }
   if (retreat) return { x: off * 4.6, y: -0.15, z: -3.6, ry: -off * 0.5, s: 0.7, m };
-  if (m === 0) return { x: 0, y: 0, z: 0, ry: 0, s: 1, m: 0 };
+  if (m === 0) {
+    const wStage = stage.clientWidth || 900;
+    const idleY = wStage <= 640 ? -0.85 : wStage <= 1080 ? -0.65 : 0;
+    return { x: 0, y: idleY, z: 0, ry: 0, s: 1, m: 0 };
+  }
   const probe = hoveredIdx === i ? 0.26 : 0;
-  return { x: off * neighborX, y: -0.04, z: -1.45 + probe, ry: -off * 0.49, s: 0.88, m };
+  const wStage = stage.clientWidth || 900;
+  const nbY = wStage <= 640 ? -0.88 : wStage <= 1080 ? -0.68 : -0.04;
+  return { x: off * neighborX, y: nbY, z: -1.45 + probe, ry: -off * 0.49, s: 0.88, m };
 }
 
 function update3D(now, dt) {
@@ -742,15 +758,16 @@ function update3D(now, dt) {
   const targetEl = reading ? 0 : 5.5 * Math.PI / 180;
   curAz += (targetAz - curAz) * 0.07;
   curEl += (targetEl - curEl) * 0.07;
+  const wStage = stage.clientWidth || window.innerWidth;
   const targetCamZ = baseCamZ + (reading ? 0 : 0.35) - (launching ? 0.7 : 0);
   camera.position.z += (targetCamZ - camera.position.z) * 0.1;
   const cdist = camera.position.z;
   camera.position.x = cdist * Math.sin(curAz) * Math.cos(curEl);
   camera.position.y = cdist * Math.sin(curEl);
-  // Keep true distance along view ray: use spherical placement
   const radius = targetCamZ;
-  camera.position.set(radius * Math.sin(curAz) * Math.cos(curEl), radius * Math.sin(curEl), radius * Math.cos(curAz) * Math.cos(curEl));
-  camera.lookAt(0, 0, 0);
+  const lookX = wStage >= 1120 ? -1.38 : 0;
+  camera.position.set(lookX + radius * Math.sin(curAz) * Math.cos(curEl), radius * Math.sin(curEl), radius * Math.cos(curAz) * Math.cos(curEl));
+  camera.lookAt(lookX, 0, 0);
   camera.updateMatrixWorld();
 
   syncSidebCss3D();
@@ -1059,6 +1076,9 @@ stage?.addEventListener('click', e => {
 let wheelLock = 0;
 window.addEventListener('wheel', e => {
   if (flipped !== null || sidebShown || busy) return;
+  if (window.scrollY > 40) return;
+  if (!e.target.closest('#webgl-stage, .side-arrow, .stage-footer')) return;
+  if (e.target.closest('.hero-value-card, .top-site-nav')) return;
   const now = Date.now();
   if (now - wheelLock < 720) return;
   const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
@@ -1075,6 +1095,7 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (busy || flipped !== null || sidebShown) return;
+  if (window.scrollY > 80) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
   else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
@@ -1090,7 +1111,7 @@ window.addEventListener('pagehide', () => { clearTimers(); launching = false; })
 // I18N / Theme / Motion toggles
 // ============================================================================
 function applyLang(lang, persist = false) {
-  if (lang !== 'zh' && lang !== 'en') lang = 'zh';
+  lang = pageLocale || (lang === 'en' ? 'en' : 'zh');
   root.dataset.lang = lang;
   root.lang = lang === 'en' ? 'en' : 'zh-CN';
   if (persist) { try { localStorage.setItem('echo_lang', lang); } catch (e) {} }
@@ -1100,7 +1121,6 @@ function applyLang(lang, persist = false) {
   const panelTitles = document.querySelectorAll('.contact-panel h3');
   if (panelTitles[0]) panelTitles[0].textContent = t('wechat');
   if (panelTitles[1]) panelTitles[1].textContent = t('qq');
-  document.title = 'EchoHome';
   if (!launchStatus.hidden) {
     const kind = shell.getAttribute('data-launch');
     if (kind) launchTitle.textContent = kind === 'blog' ? t('launchBlog') : t('launchPlaza');
@@ -1118,7 +1138,13 @@ function applyTheme(theme, persist = false) {
 }
 
 document.getElementById('lang-toggle')?.addEventListener('click', () => {
-  applyLang(root.dataset.lang === 'zh' ? 'en' : 'zh', true);
+  try { localStorage.setItem('echo_lang', pageLocale === 'zh' ? 'en' : 'zh'); } catch (e) {}
+});
+document.querySelectorAll('.top-lang-link, .site-footer-langs a').forEach(link => {
+  link.addEventListener('click', () => {
+    const targetLang = link.getAttribute('hreflang') === 'en' ? 'en' : 'zh';
+    try { localStorage.setItem('echo_lang', targetLang); } catch (e) {}
+  });
 });
 document.getElementById('theme-toggle')?.addEventListener('click', () => {
   applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);

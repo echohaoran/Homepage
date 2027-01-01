@@ -1,5 +1,12 @@
 # 当前项目上下文
 
+## 2027-01-01 三站导流与中英独立路由升级
+
+- 页面结构抽离至共享组件 `site/components/HomePage.astro`（`locale="zh" | "en"`），由 `site/pages/index.astro`（`/`）与 `site/pages/en/index.astro`（`/en/`）分别静态直出。两页各自固定 `html lang` 与 `data-page-lang`，语言切换按钮与页脚语言链接在 `/` 与 `/en/` 之间真实跳转，并同步 `localStorage.echo_lang` 供舞台内文案使用。
+- `<head>` 注入 Cloudflare Web Analytics beacon（`spa: true`，无 Cookie 弹窗），声明完整 `title` / `description` / OG / Twitter / JSON-LD，以及互相指向的 `hreflang="zh-CN"`、`hreflang="en"`、`hreflang="x-default"`。
+- 首屏保留 Three.js 透明亚克力 1:1 CD 舞台，左侧叠加静态 HTML 价值主张卡（`<h1>`、一句话定位、84 / 1,062 / 23 数据条、EchoBlog 与 EchoNote 高对比 CTA）；宽屏（`>=1120px`）相机取景左移，移动端 CD 下移避让文案卡；翻开封底时封底面板与左侧文案卡互不遮挡。
+- 舞台下方新增静态渲染的三站矩阵导流区：EchoBlog（含 uv、CheeseDB、127.0.0.1 等真实精选长文）与 EchoNote（1,062 条 AGI 目录词条、23 个免费本地工具、远程 MCP `/mcp`），外链统一带 `utm_source=echohome`。`sitemap.xml` 收录 `/` 与 `/en/` 并附 `xhtml:link` 语言互指，`robots.txt` 与 `llms.txt` 同步更新。
+
 主页为 `site/` 下的 Astro 静态个人品牌门面与三站导流页，遵循共享 miHoYo OpenDesign 设计令牌（雾白画布、6px 圆角、2px 交互蓝选中描边、`#141820` 黑底页脚）。统一顶部导航连接首页、`blog.echohaoran.top` 与 `ai.echohaoran.top`。
 
 `site/pages/index.astro` 维护导航、三大切换板块、邮箱、服务范围与社交渠道数据。`site/scripts/home.js` 处理移动端汉堡菜单和无障碍标签切换（无 JS 时全部板块顺序展开）。`QrDisclosure.astro` 提供公众号与 QQ 群二维码弹层，`ContactFooter.astro` 提供黑底三站页脚。`site/styles/home.css` 管理响应式布局与减少动态效果偏好；原创天台插画、猫咪头像、`project-icons/` 和 `footer-assets/` 继续复用，静态部署约定未变。
