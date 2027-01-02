@@ -3,7 +3,7 @@
 > 汪多多是只猫（英文名 EchoHaoRan，内容品牌「AI 喵实验室」）是全栈工程师、AI 实战派与开源工具作者，专注 AI Agent、Linux 本地部署、虚拟化与自动化实战，把踩过的坑整理成版本写清、命令可复现的作业。个人主页以平铺等距的数字 CD 亚克力专辑陈列架展示全部内容入口。
 
 ## 语言版本 / Language Versions
-- [中文首页](https://echohaoran.top/): 中文主站，平铺等距 CD 亚克力专辑陈列架（无旋转轮盘，每张 CD 附页面名称与一句话简介）。
+- [中文首页](https://echohaoran.top/): 中文主站，平铺等距 CD 亚克力专辑陈列架（无旋转轮盘，每张 CD 附页面名称与一句话简介；VOL.01 个人介绍与 VOL.04 联系与合作点击原地 3D 翻面显示封底内容）。
 - [English Homepage](https://echohaoran.top/en/): Independent English static edition with a flat, evenly spaced CD album shelf, English metadata and full JSON-LD describing EchoBlog and EchoNote (AI Encyclopedia).
 
 ## 三站分工与核心站点

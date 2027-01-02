@@ -1,4 +1,5 @@
 EchoHome 是汪多多是只猫（EchoHaoRan）的个人主页与数字 CD 专辑陈列架，采用 **平铺等距亚克力 CD 画廊**（桌面 5 列等距横排、平板 3 列、移动端 2 列，自动居中对称，无旋转轮盘与自动播放）。全部 5 张狸花猫封面 CD 一次性完整静态直出（1 张个人介绍、EchoBlog 技术实测博客、EchoNote AI 百科全书、联系方式、开发项目），支持柔和微抬升与光盘滑出 Hover、入场交错淡入、明暗主题持久化切换、中英文独立静态页 `/` 与 `/en/` 双向真实跳转，并遵循 `prefers-reduced-motion`。
+VOL.01（个人介绍）与 VOL.04（联系与合作）支持原地 3D 翻面（`rotateY(180deg)`），个人简介与技能标签、邮箱复制/社媒链接/二维码大图弹窗分别收纳在两张 CD 封底中，其余 3 张 CD 点击直达外部站点。
 
 - 页面与文案：`site/components/HomePage.astro`（`locale="zh" | "en"`），由 `site/pages/index.astro` 与 `site/pages/en/index.astro` 渲染。
 - 样式：`site/styles/home.css`（纯 CSS 亚克力盒、光盘露出、高光反射与过渡动画，无 Three.js / WebGL / 旋转定时器）。

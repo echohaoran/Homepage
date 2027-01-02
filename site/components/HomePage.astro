@@ -1,6 +1,5 @@
 ---
 import '../styles/home.css';
-import QrDisclosure from './QrDisclosure.astro';
 
 interface Props { locale: 'zh' | 'en' }
 const { locale } = Astro.props;
@@ -19,6 +18,7 @@ const albums = [
     href: '#about', glow: '#3778e5', cover: '/brand/cd-01-about.webp',
     alt: 'Echo 与中华田园狸花猫在未来机器人实验室操作台前的 1:1 个人专辑封面',
     external: false,
+    flippable: true,
   },
   {
     id: 'blog', no: '02', tagZh: 'ECHOBLOG', tagEn: 'ECHOBLOG',
@@ -46,6 +46,7 @@ const albums = [
     href: '#contact', glow: '#f26c1c', cover: '/brand/cd-04-contact.webp',
     alt: '暮色声波信号棱镜与倾听信号的狸花猫联系方式封面',
     external: false,
+    flippable: true,
   },
   {
     id: 'projects', no: '05', tagZh: 'PROJECTS', tagEn: 'PROJECTS',
@@ -59,18 +60,14 @@ const albums = [
 ];
 
 const emails = [
-  { zh: '商务合作', en: 'Business', address: 'whr2211204@outlook.com', noteZh: '代部署 / 排错 / 商单优先', noteEn: 'Deployment / Sponsorship' },
-  { zh: '个人邮箱', en: 'Personal', address: 'echohaoran@gmail.com', noteZh: '日常交流与反馈', noteEn: 'General inquiries' },
-  { zh: '问题反馈', en: 'Feedback', address: 'echowang5418@Outlook.com', noteZh: '教程勘误与建议', noteEn: 'Tutorial corrections' },
+  { zh: '商务合作', en: 'Business', address: 'whr2211204@outlook.com' },
+  { zh: '个人邮箱', en: 'Personal', address: 'echohaoran@gmail.com' },
 ];
 
 const contactLinks = [
-  { zh: 'EchoBlog · 技术实测博客', en: 'EchoBlog · Tech Blog', href: blogHomeUrl },
-  { zh: 'EchoNote · AI 百科全书', en: 'EchoNote · AI Encyclopedia', href: noteHomeUrl },
-  { zh: 'GitHub · @echohaoran', en: 'GitHub · @echohaoran', href: 'https://github.com/echohaoran' },
-  { zh: '小红书 · AI 喵实验室', en: 'RED · AI Cat Lab', href: 'http://xhslink.com/m/8eqzBqQl4f' },
-  { zh: 'Gitee · 国内镜像', en: 'Gitee · Mirror', href: 'https://gitee.com/echohaoran' },
-  { zh: 'CNB · 构建仓库', en: 'CNB · Builds', href: 'https://cnb.cool/u/echohaoran' },
+  { zh: 'GitHub', en: 'GitHub', href: 'https://github.com/echohaoran' },
+  { zh: '小红书', en: 'RED', href: 'http://xhslink.com/m/8eqzBqQl4f' },
+  { zh: 'Gitee', en: 'Gitee', href: 'https://gitee.com/echohaoran' },
 ];
 
 const canonicalUrl = isEn ? 'https://echohaoran.top/en/' : 'https://echohaoran.top/';
@@ -84,34 +81,50 @@ const description = isEn
 const ui = isEn ? {
   skip: 'Skip to CD gallery',
   headerTag: 'DIGITAL ALBUM SHELF',
-  eyebrow: '1:1 ACRYLIC JEWEL CASE COLLECTION',
-  heading: 'Five discs. All on the shelf.',
-  subtitle: 'A flat, evenly spaced digital album rack — pick a disc to jump straight in.',
+  eyebrow: 'ECHOHAORAN · ACRYLIC EDITION',
+  heading: 'Five discs, one shelf.',
+  subtitle: 'Music, code & cat — press VOL.01 and VOL.04 to flip over.',
   shelfLabel: 'Digital CD album gallery',
-  profileKicker: '01 // ABOUT THE AUTHOR',
-  profileTitle: 'EchoHaoRan (汪多多是只猫)',
-  profileBio: 'Full-stack engineer, AI practitioner and open-source tool author. Tinkering with Linux servers, virtualization, local LLMs and AI Agents under "AI Cat Lab" (AI 喵实验室), turning pitfalls into reproducible playbooks.',
-  contactKicker: '04 // CONTACT & LINKS',
+  profileKicker: 'VOL.01 · ABOUT ECHO',
+  profileTitle: 'EchoHaoRan',
+  profileBio: 'Full-stack engineer & AI practitioner. Turning Linux, self-hosting and Agent pitfalls into reproducible playbooks as "AI Cat Lab".',
+  profileSkills: ['Full-Stack', 'AI Agent', 'Linux Self-Hosting', 'Open Source'],
+  profileMotto: '"Ship tools that work, write playbooks that last."',
+  contactKicker: 'VOL.04 · CONTACT & LINKS',
   contactTitle: 'Contact & Links',
-  contactDesc: 'For deployment, debugging, automation or partnerships, email is fastest — usually within 24 hours.',
-  qrWechat: 'WeChat Official',
-  qrQq: 'QQ Group',
+  copyEmail: 'Copy',
+  copied: 'Copied!',
+  qrWechat: 'WeChat QR',
+  qrQq: 'QQ QR',
+  qrHint: 'Scan to follow or join',
+  closeLabel: 'Close',
+  backLabel: 'Back to cover',
+  flipHint: 'Flip over',
+  unflipHint: 'Flip back',
   footerNote: '© 2027 汪多多是只猫 · EchoHaoRan — Acrylic CD Edition',
 } : {
   skip: '跳到 CD 画廊',
   headerTag: '数字专辑陈列架',
-  eyebrow: '1:1 ACRYLIC JEWEL CASE COLLECTION',
-  heading: '五张唱片，一次摆齐',
-  subtitle: '平铺等距的数字专辑陈列架 —— 无需转动轮盘，点击任意 CD 直接前往。',
+  eyebrow: 'ECHOHAORAN · ACRYLIC EDITION',
+  heading: '五张唱片，一方小宇宙',
+  subtitle: '全栈、AI 与狸花猫的日常 —— 点击 VOL.01 与 VOL.04 可翻面细读。',
   shelfLabel: '数字 CD 专辑画廊',
-  profileKicker: '01 // ABOUT THE AUTHOR',
-  profileTitle: '汪多多是只猫 · EchoHaoRan',
-  profileBio: '全栈工程师、AI 实战派与开源工具作者。日常折腾 Linux 服务器、虚拟化、本地大模型与 AI Agent，在「AI 喵实验室」把踩过的坑整理成版本写清、命令可复现的作业。',
-  contactKicker: '04 // CONTACT & LINKS',
+  profileKicker: 'VOL.01 · 关于 ECHO',
+  profileTitle: 'EchoHaoRan',
+  profileBio: '全栈工程师与 AI 实战派，以「AI 喵实验室」为名，把 Linux、自托管与 Agent 踩坑整理成可复现的作业。',
+  profileSkills: ['全栈工程', 'AI Agent', 'Linux 自托管', '开源工具'],
+  profileMotto: '「把踩过的坑，写成可复现的路。」',
+  contactKicker: 'VOL.04 · 联系与合作',
   contactTitle: '联系与合作',
-  contactDesc: '代部署排错、自动化定制与商务合作请优先发邮件，通常在 24 小时内回复。',
-  qrWechat: '微信公众号',
-  qrQq: 'QQ 交流群',
+  copyEmail: '复制',
+  copied: '已复制',
+  qrWechat: '公众号二维码',
+  qrQq: 'QQ 二维码',
+  qrHint: '扫码关注 / 进群交流',
+  closeLabel: '关闭',
+  backLabel: '返回正面',
+  flipHint: '点击翻面',
+  unflipHint: '翻回正面',
   footerNote: '© 2027 汪多多是只猫 · EchoHaoRan — Acrylic CD Edition',
 };
 
@@ -295,104 +308,182 @@ const jsonLd = isEn ? {
 
       <section class="cd-grid" aria-label={ui.shelfLabel}>
         {albums.map((album, i) => (
-          <a
-            class="cd-card"
-            href={album.href}
-            target={album.external ? '_blank' : undefined}
-            rel={album.external ? 'noopener noreferrer' : undefined}
-            style={`--card-glow: ${album.glow}; --delay: ${i * 75}ms`}
-            data-cd-id={album.id}
-          >
-            <div class="jewel-case">
-              <div class="case-spine" aria-hidden="true"></div>
-              <div class="case-hinge case-hinge-top" aria-hidden="true"></div>
-              <div class="case-hinge case-hinge-bottom" aria-hidden="true"></div>
+          album.flippable ? (
+            <article
+              class="cd-card cd-flip-card"
+              style={`--card-glow: ${album.glow}; --delay: ${i * 75}ms`}
+              data-cd-id={album.id}
+              data-flipped="false"
+            >
+              <div class="cd-flip-scene">
+                <div class="cd-flip-inner">
+                  <div
+                    class="cd-face cd-face-front"
+                    role="button"
+                    tabindex="0"
+                    aria-expanded="false"
+                    aria-label={`${isEn ? album.nameEn : album.nameZh} — ${ui.flipHint}`}
+                  >
+                    <div class="jewel-case">
+                      <div class="case-spine" aria-hidden="true"></div>
+                      <div class="case-hinge case-hinge-top" aria-hidden="true"></div>
+                      <div class="case-hinge case-hinge-bottom" aria-hidden="true"></div>
+                      <div class="disc-peek" aria-hidden="true">
+                        <div class="disc-surface">
+                          <div class="disc-label">
+                            <span>ECHO</span>
+                            <b>{album.no}</b>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="booklet">
+                        <img src={album.cover} alt={album.alt} width="1024" height="1024" loading="eager" decoding="async" />
+                        <div class="booklet-shade" aria-hidden="true"></div>
+                        <div class="booklet-top">
+                          <span class="booklet-tag">{isEn ? album.tagEn : album.tagZh}</span>
+                          <span class="booklet-vol">VOL.{album.no}</span>
+                        </div>
+                        <div class="booklet-bottom" aria-hidden="true">
+                          <span>1:1 ACRYLIC EDITION</span>
+                          <span>●</span>
+                        </div>
+                      </div>
+                      <div class="case-glare" aria-hidden="true"></div>
+                      <div class="case-rim" aria-hidden="true"></div>
+                    </div>
+                  </div>
 
-              <div class="disc-peek" aria-hidden="true">
-                <div class="disc-surface">
-                  <div class="disc-label">
-                    <span>ECHO</span>
-                    <b>{album.no}</b>
+                  <div class="cd-face cd-face-back" aria-hidden="true" inert>
+                    <div class="jewel-case jewel-case-back">
+                      <div class="case-spine" aria-hidden="true"></div>
+                      <div class="case-hinge case-hinge-top" aria-hidden="true"></div>
+                      <div class="case-hinge case-hinge-bottom" aria-hidden="true"></div>
+                      <div class="back-booklet">
+                        {album.id === 'about' ? (
+                          <div class="back-scroll">
+                            <div class="back-topbar">
+                              <span class="back-kicker">{ui.profileKicker}</span>
+                              <button type="button" class="back-return" data-flip-back aria-label={ui.backLabel} title={ui.backLabel}>
+                                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8a4.5 4.5 0 1 0 1.3-3.2"/><path d="M3.2 2.4v3h3"/></svg>
+                              </button>
+                            </div>
+                            <h3 class="back-title">{ui.profileTitle}</h3>
+                            <p class="back-bio">{ui.profileBio}</p>
+                            <div class="skill-tags">
+                              {ui.profileSkills.map(skill => <span>{skill}</span>)}
+                            </div>
+                            <p class="back-motto">{ui.profileMotto}</p>
+                          </div>
+                        ) : (
+                          <div class="back-scroll back-contact">
+                            <div class="back-topbar">
+                              <span class="back-kicker">{ui.contactKicker}</span>
+                              <button type="button" class="back-return" data-flip-back aria-label={ui.backLabel} title={ui.backLabel}>
+                                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8a4.5 4.5 0 1 0 1.3-3.2"/><path d="M3.2 2.4v3h3"/></svg>
+                              </button>
+                            </div>
+                            <div class="back-email-list">
+                              {emails.map(e => (
+                                <div class="back-email-item">
+                                  <div class="back-email-meta">
+                                    <small>{isEn ? e.en : e.zh}</small>
+                                    <button type="button" class="email-copy-btn" data-copy-email={e.address} data-label-copy={ui.copyEmail} data-label-copied={ui.copied} aria-label={`${ui.copyEmail} ${e.address}`}>
+                                      {ui.copyEmail}
+                                    </button>
+                                  </div>
+                                  <a class="back-email-addr" href={`mailto:${e.address}`}>{e.address}</a>
+                                </div>
+                              ))}
+                            </div>
+                            <div class="back-channel-links">
+                              {contactLinks.map(l => (
+                                <a href={l.href} target="_blank" rel="noopener noreferrer">{isEn ? l.en : l.zh} ↗</a>
+                              ))}
+                            </div>
+                            <div class="back-qr-row">
+                              <button type="button" class="back-qr-btn" data-qr-open="wechat-public">
+                                <img src="/footer-assets/wechat-public.png" alt="" width="20" height="20" loading="lazy" />
+                                <span>{ui.qrWechat}</span>
+                              </button>
+                              <button type="button" class="back-qr-btn" data-qr-open="qq-group">
+                                <img src="/footer-assets/qq-group.png" alt="" width="20" height="20" loading="lazy" />
+                                <span>{ui.qrQq}</span>
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                      <div class="case-glare" aria-hidden="true"></div>
+                      <div class="case-rim" aria-hidden="true"></div>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <div class="booklet">
-                <img src={album.cover} alt={album.alt} width="1024" height="1024" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
-                <div class="booklet-shade" aria-hidden="true"></div>
-                <div class="booklet-top">
-                  <span class="booklet-tag">{isEn ? album.tagEn : album.tagZh}</span>
-                  <span class="booklet-vol">VOL.{album.no}</span>
+              <button type="button" class="cd-caption caption-toggle" aria-expanded="false">
+                <div class="caption-title-row">
+                  <span class="caption-heading">{isEn ? album.nameEn : album.nameZh}</span>
+                  <span class="caption-arrow flip-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2.5 6.2A5.8 5.8 0 0 1 12.8 4.6L14 6M14 2.4V6h-3.6" />
+                      <path d="M13.5 9.8a5.8 5.8 0 0 1-10.3 1.6L2 10M2 13.6V10h3.6" />
+                    </svg>
+                  </span>
                 </div>
-                <div class="booklet-bottom" aria-hidden="true">
-                  <span>1:1 ACRYLIC EDITION</span>
-                  <span>●</span>
+                <p class="caption-desc">{isEn ? album.descEn : album.descZh}</p>
+              </button>
+            </article>
+          ) : (
+            <a
+              class="cd-card"
+              href={album.href}
+              target={album.external ? '_blank' : undefined}
+              rel={album.external ? 'noopener noreferrer' : undefined}
+              style={`--card-glow: ${album.glow}; --delay: ${i * 75}ms`}
+              data-cd-id={album.id}
+            >
+              <div class="jewel-case">
+                <div class="case-spine" aria-hidden="true"></div>
+                <div class="case-hinge case-hinge-top" aria-hidden="true"></div>
+                <div class="case-hinge case-hinge-bottom" aria-hidden="true"></div>
+
+                <div class="disc-peek" aria-hidden="true">
+                  <div class="disc-surface">
+                    <div class="disc-label">
+                      <span>ECHO</span>
+                      <b>{album.no}</b>
+                    </div>
+                  </div>
                 </div>
+
+                <div class="booklet">
+                  <img src={album.cover} alt={album.alt} width="1024" height="1024" loading="eager" decoding="async" />
+                  <div class="booklet-shade" aria-hidden="true"></div>
+                  <div class="booklet-top">
+                    <span class="booklet-tag">{isEn ? album.tagEn : album.tagZh}</span>
+                    <span class="booklet-vol">VOL.{album.no}</span>
+                  </div>
+                  <div class="booklet-bottom" aria-hidden="true">
+                    <span>1:1 ACRYLIC EDITION</span>
+                    <span>●</span>
+                  </div>
+                </div>
+
+                <div class="case-glare" aria-hidden="true"></div>
+                <div class="case-rim" aria-hidden="true"></div>
               </div>
 
-              <div class="case-glare" aria-hidden="true"></div>
-              <div class="case-rim" aria-hidden="true"></div>
-            </div>
-
-            <div class="cd-caption">
-              <div class="caption-title-row">
-                <h2>{isEn ? album.nameEn : album.nameZh}</h2>
-                <span class="caption-arrow" aria-hidden="true">{album.external ? '↗' : '↓'}</span>
+              <div class="cd-caption">
+                <div class="caption-title-row">
+                  <h2>{isEn ? album.nameEn : album.nameZh}</h2>
+                  <span class="caption-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="caption-desc">{isEn ? album.descEn : album.descZh}</p>
               </div>
-              <p class="caption-desc">{isEn ? album.descEn : album.descZh}</p>
-            </div>
-          </a>
+            </a>
+          )
         ))}
       </section>
-
-      <div class="info-panels">
-        <section class="info-panel" id="about" aria-labelledby="about-heading">
-          <div class="panel-head">
-            <p class="panel-kicker">{ui.profileKicker}</p>
-            <h2 id="about-heading">{ui.profileTitle}</h2>
-          </div>
-          <div class="about-body">
-            <img src="/brand/lihua-mascot-avatar.webp" alt="狸花猫头像" width="64" height="64" loading="lazy" />
-            <p>{ui.profileBio}</p>
-          </div>
-        </section>
-
-        <section class="info-panel" id="contact" aria-labelledby="contact-heading">
-          <div class="panel-head">
-            <p class="panel-kicker">{ui.contactKicker}</p>
-            <h2 id="contact-heading">{ui.contactTitle}</h2>
-            <p class="panel-desc">{ui.contactDesc}</p>
-          </div>
-          <div class="contact-columns">
-            <div class="email-list">
-              {emails.map(e => (
-                <a class="email-item" href={`mailto:${e.address}`}>
-                  <small>{isEn ? e.en : e.zh}</small>
-                  <strong>{e.address}</strong>
-                  <span class="email-note">{isEn ? e.noteEn : e.noteZh}</span>
-                </a>
-              ))}
-            </div>
-            <div class="channel-side">
-              <div class="channel-links">
-                {contactLinks.map(l => (
-                  <a href={l.href} target="_blank" rel="noopener noreferrer">{isEn ? l.en : l.zh} <span aria-hidden="true">↗</span></a>
-                ))}
-              </div>
-              <div class="qr-row">
-                <button type="button" class="qr-btn" popovertarget="wechat-public">
-                  <img src="/footer-assets/wechat-public.png" alt={ui.qrWechat} width="56" height="56" loading="lazy" />
-                  <span>{ui.qrWechat}</span>
-                </button>
-                <button type="button" class="qr-btn" popovertarget="qq-group">
-                  <img src="/footer-assets/qq-group.png" alt={ui.qrQq} width="56" height="56" loading="lazy" />
-                  <span>{ui.qrQq}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
     </main>
 
     <footer class="site-footer">
@@ -403,8 +494,20 @@ const jsonLd = isEn ? {
       </div>
     </footer>
 
-    <QrDisclosure id="wechat-public" label="微信公众号" />
-    <QrDisclosure id="qq-group" label="QQ 群" />
+    <dialog class="qr-modal" id="qr-modal" aria-labelledby="qr-modal-title" data-close-label={ui.closeLabel}>
+      <div class="qr-modal-inner">
+        <div class="qr-modal-head">
+          <div>
+            <h3 id="qr-modal-title">{ui.qrWechat}</h3>
+            <p>{ui.qrHint}</p>
+          </div>
+          <button type="button" class="qr-modal-close" data-qr-close aria-label={ui.closeLabel}>×</button>
+        </div>
+        <div class="qr-modal-frame">
+          <img id="qr-modal-img" src="/footer-assets/wechat-public.png" alt={ui.qrWechat} width="320" height="320" />
+        </div>
+      </div>
+    </dialog>
 
     <script is:inline>
       (function () {
@@ -420,6 +523,119 @@ const jsonLd = isEn ? {
           document.documentElement.dataset.theme = next;
           try { localStorage.setItem('echo_theme', next); } catch (e) {}
           syncThemeMeta();
+        });
+
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.cd-flip-card'));
+        function setFlipped(card, flipped) {
+          card.dataset.flipped = flipped ? 'true' : 'false';
+          var front = card.querySelector('.cd-face-front');
+          var back = card.querySelector('.cd-face-back');
+          var toggle = card.querySelector('.caption-toggle');
+          if (front) {
+            front.setAttribute('aria-expanded', flipped ? 'true' : 'false');
+            if (flipped) front.setAttribute('inert', ''); else front.removeAttribute('inert');
+            front.setAttribute('tabindex', flipped ? '-1' : '0');
+          }
+          if (back) {
+            back.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+            if (flipped) back.removeAttribute('inert'); else back.setAttribute('inert', '');
+          }
+          if (toggle) toggle.setAttribute('aria-expanded', flipped ? 'true' : 'false');
+        }
+        cards.forEach(function (card) {
+          var front = card.querySelector('.cd-face-front');
+          var toggle = card.querySelector('.caption-toggle');
+          front && front.addEventListener('click', function () { setFlipped(card, true); });
+          front && front.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setFlipped(card, true); }
+          });
+          toggle && toggle.addEventListener('click', function () {
+            setFlipped(card, card.dataset.flipped !== 'true');
+          });
+          card.addEventListener('click', function (ev) {
+            var backBtn = ev.target.closest && ev.target.closest('[data-flip-back]');
+            if (backBtn) { ev.stopPropagation(); setFlipped(card, false); }
+          });
+        });
+
+        document.addEventListener('click', function (ev) {
+          var copyBtn = ev.target.closest && ev.target.closest('[data-copy-email]');
+          if (copyBtn) {
+            ev.stopPropagation();
+            ev.preventDefault();
+            var address = copyBtn.getAttribute('data-copy-email');
+            var done = function () {
+              var prev = copyBtn.textContent;
+              copyBtn.textContent = copyBtn.getAttribute('data-label-copied') || 'Copied';
+              copyBtn.classList.add('is-copied');
+              setTimeout(function () {
+                copyBtn.textContent = copyBtn.getAttribute('data-label-copy') || prev;
+                copyBtn.classList.remove('is-copied');
+              }, 1600);
+            };
+            var legacyCopy = function () {
+              var ta = document.createElement('textarea');
+              ta.value = address;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              try { if (document.execCommand('copy')) done(); } catch (e) {}
+              document.body.removeChild(ta);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(address).then(done).catch(legacyCopy);
+            } else {
+              legacyCopy();
+            }
+          }
+        });
+
+        var qrModal = document.getElementById('qr-modal');
+        var qrTitle = document.getElementById('qr-modal-title');
+        var qrImg = document.getElementById('qr-modal-img');
+        var lastQrTrigger = null;
+        document.querySelectorAll('[data-qr-open]').forEach(function (btn) {
+          btn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            ev.preventDefault();
+            if (!qrModal || !qrImg || !qrTitle) return;
+            lastQrTrigger = btn;
+            var key = btn.getAttribute('data-qr-open');
+            var labelEl = btn.querySelector('span');
+            var label = labelEl ? labelEl.textContent : '';
+            qrImg.src = '/footer-assets/' + key + '.png';
+            qrImg.alt = label;
+            qrTitle.textContent = label;
+            if (typeof qrModal.showModal === 'function') qrModal.showModal();
+          });
+        });
+        function closeQr() {
+          if (qrModal && qrModal.open) qrModal.close();
+        }
+        if (qrModal) {
+          qrModal.addEventListener('click', function (ev) {
+            if (ev.target === qrModal || (ev.target.closest && ev.target.closest('[data-qr-close]'))) {
+              ev.stopPropagation();
+              closeQr();
+            }
+          });
+          qrModal.addEventListener('close', function () {
+            if (lastQrTrigger && typeof lastQrTrigger.focus === 'function') lastQrTrigger.focus();
+          });
+        }
+
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key !== 'Escape') return;
+          if (qrModal && qrModal.open) { closeQr(); return; }
+          var active = document.activeElement;
+          var activeCard = active && active.closest ? active.closest('.cd-flip-card') : null;
+          if (activeCard && activeCard.dataset.flipped === 'true') {
+            setFlipped(activeCard, false);
+            var front = activeCard.querySelector('.cd-face-front');
+            front && front.focus();
+          }
+          cards.forEach(function (card) { if (card.dataset.flipped === 'true') setFlipped(card, false); });
         });
       })();
     </script>
