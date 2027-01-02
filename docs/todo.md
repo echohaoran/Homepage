@@ -1,5 +1,6 @@
 # 当前任务（2026-12-18）
 
+- [x] 2027-01-02：改为平铺等距亚克力 CD 画廊（去除全部旋转/轮盘/Three.js 逻辑），保留 Hover/入场/主题过渡动画与 CD 名称简介，统一 EchoNote 为「AI 百科全书 / AI Encyclopedia」。
 - [x] 2027-01-01：按 Echo 要求撤回首屏文案块、数字条与底部三站矩阵可见区块，还原居中纯 3D CD 舞台与封底交互；保留 `/en/`、`/` ↔ `/en/` 跳转、CF Web Analytics（`bfde6549e5c24066af4153cfff6a88f5`，`spa: true`）、完整 meta/OG/Twitter/`hreflang` 与增强版 JSON-LD，仅留 1 条 1×1 `sr-only` 单行 `h1`。已通过构建断言与无头 Chrome 桌面/移动/明暗/封底/跳转验证。
 - [x] 2027-01-01：接入 Cloudflare Web Analytics、`/en/` 英文静态页与完整 `hreflang` 互指，更新 `sitemap.xml`、`robots.txt`、`llms.txt`。
 - [x] 重构横竖屏首屏，按最新要求移除短片和项目展示，导航仅保留联系方式与个人账号。

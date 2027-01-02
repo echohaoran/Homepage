@@ -1,5 +1,14 @@
 # 当前项目上下文
 
+## 2027-01-02 平铺等距 CD 画廊与 EchoNote「AI 百科全书」口径统一
+
+- 彻底移除 Three.js WebGL 轮盘/旋转、拖拽与前后翻页/封底翻盖切换机制（移除 `site/scripts/home.js` 引用并删除该脚本），改为纯 CSS 亚克力 CD 陈列架。
+- 全部 5 张 CD 在静态 HTML 中直接平铺完整展示（桌面 1440px 为 5 列等宽等间距居中，<1280px 为 3 列、<768px 为 2 列居中，末行自动对称居中，无横向溢出）。每张 CD 保留原狸花猫封面、亚克力盒高光/转轴/书脊、右侧光盘露出、柔和投影与明暗双主题。
+- Hover 仅做一次性微抬升、光盘轻滑出与高光/阴影增强（无持续旋转），入场交错上浮淡入，主题切换平滑过渡，均支持 `prefers-reduced-motion`。
+- 每张 CD 正下方等高显示「页面名称」与「一句话简介」，点击整卡直达：个人介绍（`#about`）、EchoBlog · 技术实测博客、EchoNote · AI 百科全书、联系与合作（`#contact`）、开发项目 · 开源实验室（GitHub 仓库页）。下方保留个人简介与联系面板（含邮箱、友链、公众号/QQ 二维码 popover）以承接 `#about` / `#contact` 锚点。
+- 保留 `/` 与 `/en/` 独立静态英文站、语言切换真实互跳、明暗主题记忆、`hreflang` 三向互指、CF Web Analytics（`spa: true`）单份 token、`ads.txt` 与 AdSense 验证 meta（0 `adsbygoogle.js`）、`sitemap.xml` / `robots.txt` / `llms.txt`。
+- EchoNote 定位关键词统一为「AI 百科全书」（英文「AI Encyclopedia」），覆盖可见卡片文案、页脚/友链、meta description/keywords、JSON-LD（`Person`/`WebSite`/`ItemList`）与 `llms.txt`。
+
 ## 2027-01-01 三站导流与中英独立路由升级
 
 - 页面结构抽离至共享组件 `site/components/HomePage.astro`（`locale="zh" | "en"`），由 `site/pages/index.astro`（`/`）与 `site/pages/en/index.astro`（`/en/`）分别静态直出。两页各自固定 `html lang` 与 `data-page-lang`，语言切换按钮与页脚语言链接在 `/` 与 `/en/` 之间真实跳转，并同步 `localStorage.echo_lang` 供舞台内文案使用。

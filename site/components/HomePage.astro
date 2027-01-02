@@ -12,86 +12,107 @@ const noteHomeUrl = 'https://note.echohaoran.top/?utm_source=echohome';
 
 const albums = [
   {
-    id: 'about', no: '01', zh: '个人介绍', enName: 'About Echo', shortZh: '个人介绍', shortEn: 'About',
-    en: 'ABOUT ECHO', cover: '/brand/cd-01-about.webp', glow: '#3778e5',
-    action: 'flip', flavor: 'about', discTitle: 'ABOUT ECHO', alt: 'Echo 与中华田园狸花猫在未来机器人实验室操作台前的 1:1 个人专辑封面',
+    id: 'about', no: '01', tagZh: 'ABOUT ECHO', tagEn: 'ABOUT ECHO',
+    nameZh: '关于 Echo · 个人介绍', nameEn: 'About Echo · Profile',
+    descZh: '全栈工程师与狸花猫的日常、技能栈与开源理念。',
+    descEn: 'Full-stack engineer, lihua cat & lab notes.',
+    href: '#about', glow: '#3778e5', cover: '/brand/cd-01-about.webp',
+    alt: 'Echo 与中华田园狸花猫在未来机器人实验室操作台前的 1:1 个人专辑封面',
+    external: false,
   },
   {
-    id: 'blog', no: '02', zh: '博客跳转', enName: 'EchoBlog', shortZh: '博客跳转', shortEn: 'EchoBlog',
-    en: 'ECHOBLOG · JOURNAL', discTitle: 'ECHOBLOG', discDomain: 'blog.echohaoran.top',
-    cover: '/brand/cd-02-blog.webp', glow: '#1111f9',
-    action: 'jump', flavor: 'blog', alt: '午后窗影、克莱因蓝玻璃球与手绘手账旁的狸花猫博客封面',
+    id: 'blog', no: '02', tagZh: 'ECHOBLOG', tagEn: 'ECHOBLOG',
+    nameZh: 'EchoBlog · 技术实测博客', nameEn: 'EchoBlog · Tech & AI Blog',
+    descZh: '84 篇 Linux、Docker、PVE 与 AI 实测长文。',
+    descEn: '84 hands-on Linux, Docker & AI articles.',
+    href: blogHomeUrl, glow: '#4f46e5', cover: '/brand/cd-02-blog.webp',
+    alt: '午后窗影、克莱因蓝玻璃球与手绘手账旁的狸花猫博客封面',
+    external: true,
   },
   {
-    id: 'plaza', no: '03', zh: 'EchoNote 跳转', enName: 'EchoNote', shortZh: 'EchoNote', shortEn: 'EchoNote',
-    en: 'ECHONOTE · 3D NOTEBOOK', discTitle: 'ECHONOTE', discDomain: 'note.echohaoran.top',
-    cover: '/brand/cd-03-plaza.webp', glow: '#f3ff00',
-    action: 'jump', flavor: 'plaza', alt: 'EchoNote AI 笔记 3D 笔记本 1:1 专辑封面',
+    id: 'note', no: '03', tagZh: 'ECHONOTE', tagEn: 'ECHONOTE',
+    nameZh: 'EchoNote · AI 百科全书', nameEn: 'EchoNote · AI Encyclopedia',
+    descZh: '1,062 条 AI 词条与 23 款免费在线工具。',
+    descEn: '1,062 AI entries & 23 free online tools.',
+    href: noteHomeUrl, glow: '#d4b800', cover: '/brand/cd-03-plaza.webp',
+    alt: '狸花猫与黑金数字架构平台旁的 EchoNote AI 百科全书封面',
+    external: true,
   },
   {
-    id: 'contact', no: '04', zh: '个人联系方式一览', enName: 'Contact & Links', shortZh: '联系方式', shortEn: 'Contact',
-    en: 'CONTACT & CHANNELS', cover: '/brand/cd-04-contact.webp', glow: '#f26c1c',
-    action: 'flip', flavor: 'contact', discTitle: 'CONTACT', alt: '暮色声波信号棱镜与倾听信号的狸花猫联系方式封面',
+    id: 'contact', no: '04', tagZh: 'CONTACT', tagEn: 'CONTACT',
+    nameZh: '联系与合作 · 联系方式', nameEn: 'Contact & Links',
+    descZh: '商务代部署、技术排错邮箱与社群直达。',
+    descEn: 'Email, WeChat, QQ & social links.',
+    href: '#contact', glow: '#f26c1c', cover: '/brand/cd-04-contact.webp',
+    alt: '暮色声波信号棱镜与倾听信号的狸花猫联系方式封面',
+    external: false,
   },
   {
-    id: 'projects', no: '05', zh: '个人开发项目一览', enName: 'Projects & Lab', shortZh: '开发项目', shortEn: 'Projects',
-    en: 'PROJECTS & LAB', cover: '/brand/cd-05-projects.webp', glow: '#4ea1d9',
-    action: 'flip', flavor: 'projects', discTitle: 'PROJECTS', alt: '迷你 Linux 服务器、仿生机械手与全息系统架构图旁的狸花猫开发项目封面',
+    id: 'projects', no: '05', tagZh: 'PROJECTS', tagEn: 'PROJECTS',
+    nameZh: '开发项目 · 开源实验室', nameEn: 'Projects · Open-Source Lab',
+    descZh: 'lqd 部署脚本与在维护的开源项目仓库。',
+    descEn: 'lqd script & open-source repositories.',
+    href: 'https://github.com/echohaoran?tab=repositories&utm_source=echohome', glow: '#38bdf8', cover: '/brand/cd-05-projects.webp',
+    alt: '迷你 Linux 服务器、仿生机械手与全息系统架构图旁的狸花猫开发项目封面',
+    external: true,
   },
-];
-
-const skills = [
-  { zh: 'AI Agent', en: 'AI Agent' }, { zh: '本地部署', en: 'Local Deployment' },
-  { zh: 'Linux 运维', en: 'Linux Ops' }, { zh: '自动化实战', en: 'Automation' },
-  { zh: 'Docker / PVE', en: 'Docker / PVE' }, { zh: '具身探索', en: 'Embodied AI' },
-];
-
-const friendLinks = [
-  { zh: 'EchoBlog', en: 'EchoBlog', icon: 'blog.png', href: 'https://blog.echohaoran.top/?utm_source=echohome', noteZh: '博客 · 84 篇实测长文', noteEn: 'Blog · 84 hands-on articles' },
-  { zh: 'EchoNote', en: 'EchoNote', icon: 'blog.png', href: 'https://note.echohaoran.top/?utm_source=echohome', noteZh: 'EchoNote · AGI 词条与工具', noteEn: 'EchoNote · AGI directory & tools' },
-  { zh: '小红书', en: 'RED (Xiaohongshu)', icon: 'rednote.ico', href: 'http://xhslink.com/m/8eqzBqQl4f', noteZh: 'AI 喵实验室', noteEn: 'AI Cat Lab' },
-  { zh: '微信公众号', en: 'WeChat Official', icon: 'wechat.png', qr: 'wechat-public', noteZh: '扫码关注 / AI 喵实验室', noteEn: 'Scan QR to follow' },
-  { zh: 'QQ 群', en: 'QQ Group', icon: 'qq.ico', qr: 'qq-group', noteZh: '扫码加群交流', noteEn: 'Scan QR to join' },
-  { zh: 'GitHub', en: 'GitHub', icon: 'github.png', href: 'https://github.com/echohaoran', noteZh: '开源项目与代码', noteEn: 'Open source repos' },
-  { zh: 'Gitee', en: 'Gitee', icon: 'gitee.ico', href: 'https://gitee.com/echohaoran', noteZh: '国内代码镜像', noteEn: 'CN code mirror' },
-  { zh: 'CNB', en: 'CNB', icon: 'cnb.ico', href: 'https://cnb.cool/u/echohaoran', noteZh: '项目与构建', noteEn: 'Repos & CI builds' },
 ];
 
 const emails = [
-  { zh: '个人邮箱', en: 'Personal', address: 'echohaoran@gmail.com', noteZh: '日常交流', noteEn: 'General inquiries' },
-  { zh: '商务合作', en: 'Business', address: 'whr2211204@outlook.com', noteZh: '代部署 / 商单优先', noteEn: 'Deployment / Sponsorship' },
-  { zh: '问题反馈', en: 'Feedback', address: 'echowang5418@Outlook.com', noteZh: '教程勘误', noteEn: 'Tutorial corrections' },
+  { zh: '商务合作', en: 'Business', address: 'whr2211204@outlook.com', noteZh: '代部署 / 排错 / 商单优先', noteEn: 'Deployment / Sponsorship' },
+  { zh: '个人邮箱', en: 'Personal', address: 'echohaoran@gmail.com', noteZh: '日常交流与反馈', noteEn: 'General inquiries' },
+  { zh: '问题反馈', en: 'Feedback', address: 'echowang5418@Outlook.com', noteZh: '教程勘误与建议', noteEn: 'Tutorial corrections' },
 ];
 
-const tracks = [
-  { no: '01', name: 'lqd', descZh: 'Linux 一键部署 AI Agent CLI 与开发环境，集成镜像、环境检测与常用工具快速安装。', descEn: 'One-click Linux setup for AI Agent CLIs and dev environments, mirrors and checks.', href: 'https://github.com/echohaoran/lqd', linkZh: 'GitHub ↗', linkEn: 'GitHub ↗' },
-  { no: '02', name: 'EchoHome', descZh: '实体 CD 盒 3D WebGL 个人门面与交互舞台。', descEn: '3D WebGL jewel-case interactive homepage.', href: 'https://echohaoran.top/', linkZh: 'echohaoran.top ↗', linkEn: 'echohaoran.top ↗' },
-  { no: '03', name: 'EchoBlog', descZh: '84 篇 Linux / Docker / AI 实测长文。', descEn: '84 hands-on Linux / Docker / AI articles.', href: 'https://blog.echohaoran.top/?utm_source=echohome', linkZh: '阅读博客 ↗', linkEn: 'Read Blog ↗' },
-  { no: '04', name: 'EchoNote', descZh: '1,062 条 AGI 词条 · 23 个免费工具 · 远程 MCP。', descEn: '1,062 AGI entries · 23 free tools · Remote MCP.', href: 'https://note.echohaoran.top/?utm_source=echohome', linkZh: '查词条 / 用工具 ↗', linkEn: 'Browse EchoNote ↗' },
-  { no: '05', nameZh: 'AI 喵实验室 & 合作', nameEn: 'AI Cat Lab & Co-op', descZh: '视频内容、代部署排错、自动化与商单合作。', descEn: 'Content, deployment, automation & partnerships.', href: 'mailto:whr2211204@outlook.com?subject=Cooperation', linkZh: '商务邮件 ↗', linkEn: 'Email Us ↗' },
+const contactLinks = [
+  { zh: 'EchoBlog · 技术实测博客', en: 'EchoBlog · Tech Blog', href: blogHomeUrl },
+  { zh: 'EchoNote · AI 百科全书', en: 'EchoNote · AI Encyclopedia', href: noteHomeUrl },
+  { zh: 'GitHub · @echohaoran', en: 'GitHub · @echohaoran', href: 'https://github.com/echohaoran' },
+  { zh: '小红书 · AI 喵实验室', en: 'RED · AI Cat Lab', href: 'http://xhslink.com/m/8eqzBqQl4f' },
+  { zh: 'Gitee · 国内镜像', en: 'Gitee · Mirror', href: 'https://gitee.com/echohaoran' },
+  { zh: 'CNB · 构建仓库', en: 'CNB · Builds', href: 'https://cnb.cool/u/echohaoran' },
 ];
-
 
 const canonicalUrl = isEn ? 'https://echohaoran.top/en/' : 'https://echohaoran.top/';
 const title = isEn
-  ? 'EchoHaoRan (汪多多是只猫) — Full-Stack Engineering, AI Agents & Open-Source Tools'
-  : '汪多多是只猫 EchoHaoRan — 全栈工程 · AI 实战 · 开源工具作者';
+  ? 'EchoHaoRan — Digital CD Album Gallery | EchoBlog & EchoNote AI Encyclopedia'
+  : '汪多多是只猫 EchoHaoRan — 数字 CD 专辑画廊 | EchoBlog 与 EchoNote AI 百科全书';
 const description = isEn
-  ? 'EchoHaoRan (汪多多是只猫), full-stack engineer, AI practitioner and open-source tool author. Explore 84 hands-on engineering articles on EchoBlog, 1,062 AGI directory entries, 23 free AI tools and a remote MCP service on EchoNote, plus the lqd Linux deployment tool.'
-  : '汪多多是只猫（EchoHaoRan）的个人主页：全栈工程、AI 实战与开源工具作者。84 篇可复现硬核实测博客（EchoBlog）、1,062 条 AGI 词条与 23 个免费在线工具（EchoNote）、开源 Linux 部署工具 lqd。';
-
-const srH1 = isEn
-  ? 'EchoHaoRan — Full-Stack Engineering, AI Agents & Open-Source Tools'
-  : '汪多多是只猫 EchoHaoRan — 全栈工程 · AI 实战 · 开源工具作者';
+  ? 'EchoHaoRan (汪多多是只猫) personal homepage and digital CD album shelf: EchoBlog (hands-on tech blog) and EchoNote (AI Encyclopedia with 1,062 AI entries, 23 free tools and remote MCP).'
+  : '汪多多是只猫（EchoHaoRan）的个人主页与数字 CD 专辑陈列架：汇集 EchoBlog（技术实测博客）、EchoNote（AI 百科全书，含 1,062 条词条、23 款免费工具与远程 MCP）与开源项目。';
 
 const ui = isEn ? {
-  skip: 'Skip to 3D CD shelf',
-  stageLabel: 'Three.js 3D jewel case shelf',
-  canvasLabel: 'Interactive Three.js 3D acrylic CD shelf',
+  skip: 'Skip to CD gallery',
+  headerTag: 'DIGITAL ALBUM SHELF',
+  eyebrow: '1:1 ACRYLIC JEWEL CASE COLLECTION',
+  heading: 'Five discs. All on the shelf.',
+  subtitle: 'A flat, evenly spaced digital album rack — pick a disc to jump straight in.',
+  shelfLabel: 'Digital CD album gallery',
+  profileKicker: '01 // ABOUT THE AUTHOR',
+  profileTitle: 'EchoHaoRan (汪多多是只猫)',
+  profileBio: 'Full-stack engineer, AI practitioner and open-source tool author. Tinkering with Linux servers, virtualization, local LLMs and AI Agents under "AI Cat Lab" (AI 喵实验室), turning pitfalls into reproducible playbooks.',
+  contactKicker: '04 // CONTACT & LINKS',
+  contactTitle: 'Contact & Links',
+  contactDesc: 'For deployment, debugging, automation or partnerships, email is fastest — usually within 24 hours.',
+  qrWechat: 'WeChat Official',
+  qrQq: 'QQ Group',
+  footerNote: '© 2027 汪多多是只猫 · EchoHaoRan — Acrylic CD Edition',
 } : {
-  skip: '跳到 CD 唱片架',
-  stageLabel: 'Three.js 3D 实体 CD 唱片架',
-  canvasLabel: 'Three.js 3D 实体 CD 唱片舞台',
+  skip: '跳到 CD 画廊',
+  headerTag: '数字专辑陈列架',
+  eyebrow: '1:1 ACRYLIC JEWEL CASE COLLECTION',
+  heading: '五张唱片，一次摆齐',
+  subtitle: '平铺等距的数字专辑陈列架 —— 无需转动轮盘，点击任意 CD 直接前往。',
+  shelfLabel: '数字 CD 专辑画廊',
+  profileKicker: '01 // ABOUT THE AUTHOR',
+  profileTitle: '汪多多是只猫 · EchoHaoRan',
+  profileBio: '全栈工程师、AI 实战派与开源工具作者。日常折腾 Linux 服务器、虚拟化、本地大模型与 AI Agent，在「AI 喵实验室」把踩过的坑整理成版本写清、命令可复现的作业。',
+  contactKicker: '04 // CONTACT & LINKS',
+  contactTitle: '联系与合作',
+  contactDesc: '代部署排错、自动化定制与商务合作请优先发邮件，通常在 24 小时内回复。',
+  qrWechat: '微信公众号',
+  qrQq: 'QQ 交流群',
+  footerNote: '© 2027 汪多多是只猫 · EchoHaoRan — Acrylic CD Edition',
 };
 
 const featuredPostsJsonLd = [
@@ -121,7 +142,7 @@ const jsonLd = isEn ? {
       url: 'https://echohaoran.top/en/', image: 'https://echohaoran.top/brand/lihua-mascot-avatar.webp',
       email: 'mailto:whr2211204@outlook.com',
       jobTitle: 'Full-Stack Engineer & Open-Source Tool Author',
-      description: 'Full-stack engineer, AI practitioner and open-source tool author focused on AI Agents, Linux local deployment and automation; author of 84 hands-on articles on EchoBlog and maintainer of EchoNote (1,062 AGI entries, 23 free online tools and remote MCP).',
+      description: 'Full-stack engineer, AI practitioner and open-source tool author; author of EchoBlog (tech & hands-on blog) and maintainer of EchoNote (AI Encyclopedia with 1,062 entries, 23 free online tools and remote MCP).',
       sameAs: ['https://blog.echohaoran.top/', 'https://note.echohaoran.top/', 'https://github.com/echohaoran', 'https://gitee.com/echohaoran', 'https://cnb.cool/u/echohaoran'],
     },
     {
@@ -132,19 +153,19 @@ const jsonLd = isEn ? {
     },
     {
       '@type': 'WebSite', '@id': 'https://echohaoran.top/#website',
-      name: 'EchoHome', url: 'https://echohaoran.top/', inLanguage: ['zh-CN', 'en'],
+      name: 'EchoHome · Personal Homepage & Digital Album Gallery', url: 'https://echohaoran.top/', inLanguage: ['zh-CN', 'en'],
       author: { '@id': 'https://echohaoran.top/#person' },
     },
     {
-      '@type': 'ItemList', name: 'Echo Network: EchoBlog, EchoNote & Open-Source Work',
-      description: 'Three-site matrix: EchoBlog with 84 engineering articles, EchoNote with 1,062 AGI entries, 23 free online tools and remote MCP, plus the lqd deployment tool.',
+      '@type': 'ItemList', name: 'Echo Network: EchoBlog, EchoNote AI Encyclopedia & Open-Source Work',
+      description: 'Digital album shelf: EchoBlog (tech & hands-on blog), EchoNote (AI Encyclopedia with 1,062 entries and 23 free tools), plus the lqd deployment tool.',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, item: { '@type': 'WebSite', name: 'EchoBlog (84 hands-on articles)', url: 'https://blog.echohaoran.top/', description: '84 reproducible long-form engineering articles on Linux, Docker, PVE, Python/uv and AI Agents.' } },
+        { '@type': 'ListItem', position: 1, item: { '@type': 'WebSite', name: 'EchoBlog · Tech & Hands-on Blog', url: blogHomeUrl, description: '84 reproducible long-form engineering articles on Linux, Docker, PVE, Python/uv and AI Agents.' } },
         ...featuredPostsJsonLd.map((post, index) => ({
           '@type': 'ListItem', position: index + 2,
           item: { '@type': 'TechArticle', headline: post.enTitle, url: post.url, author: { '@id': 'https://echohaoran.top/#person' }, isPartOf: { '@id': 'https://blog.echohaoran.top/' } },
         })),
-        { '@type': 'ListItem', position: 5, item: { '@type': 'WebSite', name: 'EchoNote', url: 'https://note.echohaoran.top/', description: '1,062 curated AGI directory entries (Bot, Skill, MCP, Prompt), 23 free online tools and a remote MCP service.' } },
+        { '@type': 'ListItem', position: 5, item: { '@type': 'WebSite', name: 'EchoNote · AI Encyclopedia', url: noteHomeUrl, description: 'AI Encyclopedia with 1,062 curated entries (Bot, Skill, MCP, Prompt), 23 free online tools and a remote MCP service.' } },
         { '@type': 'ListItem', position: 6, item: { '@type': 'CollectionPage', name: 'EchoNote Free Online Tools (23 tools)', url: 'https://note.echohaoran.top/tools/', description: '23 free browser-local online utilities with no sign-up.' } },
         { '@type': 'ListItem', position: 7, item: { '@type': 'Service', name: 'EchoNote Remote MCP', url: 'https://note.echohaoran.top/mcp', description: 'Streamable HTTP remote MCP endpoint for AI clients; directory at https://note.echohaoran.top/mcps/.' } },
         { '@type': 'ListItem', position: 8, item: { '@type': 'SoftwareSourceCode', name: 'lqd Linux deployment tool', codeRepository: 'https://github.com/echohaoran/lqd' } },
@@ -160,7 +181,7 @@ const jsonLd = isEn ? {
       url: 'https://echohaoran.top/', image: 'https://echohaoran.top/brand/lihua-mascot-avatar.webp',
       email: 'mailto:whr2211204@outlook.com',
       jobTitle: '全栈工程师 · 开源工具作者',
-      description: '专注全栈工程、AI Agent、Linux 本地部署与自动化实战；在 EchoBlog 发表 84 篇实测长文，维护 EchoNote（1,062 条 AI/AGI 词条、23 个免费在线工具与远程 MCP）。',
+      description: '专注全栈工程、AI Agent、Linux 本地部署与自动化实战；主理 EchoBlog（技术实测博客）与 EchoNote（AI 百科全书，1,062 条词条、23 个免费在线工具与远程 MCP）。',
       sameAs: ['https://blog.echohaoran.top/', 'https://note.echohaoran.top/', 'http://xhslink.com/m/8eqzBqQl4f', 'https://github.com/echohaoran', 'https://gitee.com/echohaoran', 'https://cnb.cool/u/echohaoran'],
     },
     {
@@ -171,19 +192,19 @@ const jsonLd = isEn ? {
     },
     {
       '@type': 'WebSite', '@id': 'https://echohaoran.top/#website',
-      name: 'EchoHome', url: 'https://echohaoran.top/', inLanguage: ['zh-CN', 'en'],
+      name: 'EchoHome · 个人主页与数字专辑画廊', url: 'https://echohaoran.top/', inLanguage: ['zh-CN', 'en'],
       author: { '@id': 'https://echohaoran.top/#person' },
     },
     {
-      '@type': 'ItemList', name: '三站矩阵：EchoBlog、EchoNote 与开源工具',
-      description: '三站矩阵：84 篇技术实测文章的 EchoBlog、收录 1,062 条 AI 词条与 23 个在线工具并提供远程 MCP 的 EchoNote，以及 lqd 开源部署工具。',
+      '@type': 'ItemList', name: '三站矩阵：EchoBlog、EchoNote AI 百科全书与开源工具',
+      description: '数字专辑陈列架：EchoBlog（技术实测博客）、EchoNote（AI 百科全书，含 1,062 条词条与 23 款工具），以及 lqd 开源部署工具。',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, item: { '@type': 'WebSite', name: 'EchoBlog（84 篇技术实测长文）', url: 'https://blog.echohaoran.top/', description: '84 篇可复现的 Linux、Docker、PVE、Python/uv 与 AI Agent 实战长文。' } },
+        { '@type': 'ListItem', position: 1, item: { '@type': 'WebSite', name: 'EchoBlog · 技术实测博客', url: blogHomeUrl, description: '84 篇可复现的 Linux、Docker、PVE、Python/uv 与 AI Agent 实战长文。' } },
         ...featuredPostsJsonLd.map((post, index) => ({
           '@type': 'ListItem', position: index + 2,
           item: { '@type': 'TechArticle', headline: post.title, url: post.url, author: { '@id': 'https://echohaoran.top/#person' }, isPartOf: { '@id': 'https://blog.echohaoran.top/' } },
         })),
-        { '@type': 'ListItem', position: 5, item: { '@type': 'WebSite', name: 'EchoNote', url: 'https://note.echohaoran.top/', description: '收录 1,062 条 AGI 目录词条（Bot / Skill / MCP / Prompt）、23 个免费在线工具与远程 MCP 服务。' } },
+        { '@type': 'ListItem', position: 5, item: { '@type': 'WebSite', name: 'EchoNote · AI 百科全书', url: noteHomeUrl, description: 'AI 百科全书：收录 1,062 条精选词条（Bot / Skill / MCP / Prompt）、23 个免费在线工具与远程 MCP 服务。' } },
         { '@type': 'ListItem', position: 6, item: { '@type': 'CollectionPage', name: 'EchoNote 免费在线工具（23 个工具）', url: 'https://note.echohaoran.top/tools/', description: '23 个免登录、浏览器本地运行的免费在线工具。' } },
         { '@type': 'ListItem', position: 7, item: { '@type': 'Service', name: 'EchoNote 远程 MCP 服务', url: 'https://note.echohaoran.top/mcp', description: '支持 AI 客户端直连的 Streamable HTTP 远程 MCP 端点，目录说明见 https://note.echohaoran.top/mcps/。' } },
         { '@type': 'ListItem', position: 8, item: { '@type': 'SoftwareSourceCode', name: 'lqd Linux 一键部署工具', codeRepository: 'https://github.com/echohaoran/lqd' } },
@@ -214,11 +235,11 @@ const jsonLd = isEn ? {
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bfde6549e5c24066af4153cfff6a88f5", "spa": true}'></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="keywords" content={isEn ? 'EchoHaoRan,EchoHome,full-stack engineer,AI Agent,open source,lqd,Linux,local LLM,EchoBlog,EchoNote' : '汪多多是只猫,EchoHaoRan,全栈工程,AI Agent,开源工具,lqd,Linux,本地部署,Docker,Ollama,OpenClaw,EchoBlog,EchoNote,AI 喵实验室'} />
+    <meta name="keywords" content={isEn ? 'EchoHaoRan,EchoHome,EchoBlog,EchoNote,AI Encyclopedia,full-stack engineer,AI Agent,open source,lqd,Linux' : '汪多多是只猫,EchoHaoRan,EchoHome,EchoBlog,EchoNote,AI 百科全书,技术实测博客,全栈工程,AI Agent,开源工具,lqd'} />
     <meta name="author" content="汪多多是只猫 (EchoHaoRan)" />
     <meta name="google-adsense-account" content="ca-pub-4408119496264681" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <meta name="theme-color" content="#141414" />
+    <meta name="theme-color" content="#121317" />
     <meta property="og:locale" content={isEn ? 'en_US' : 'zh_CN'} />
     <meta property="og:locale:alternate" content={isEn ? 'zh_CN' : 'en_US'} />
     <meta property="og:site_name" content="EchoHome · 汪多多是只猫 (EchoHaoRan)" />
@@ -227,7 +248,7 @@ const jsonLd = isEn ? {
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content="https://echohaoran.top/share.jpg" />
-    <meta property="og:image:alt" content={isEn ? 'EchoHaoRan personal homepage — CD archive and Echo site network' : '汪多多是只猫个人主页 — 实体 CD 专辑舞台与三站矩阵'} />
+    <meta property="og:image:alt" content={isEn ? 'EchoHaoRan digital CD album gallery — EchoBlog and EchoNote AI Encyclopedia' : '汪多多是只猫数字 CD 专辑画廊 — EchoBlog 与 EchoNote AI 百科全书'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -239,188 +260,168 @@ const jsonLd = isEn ? {
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="icon" type="image/svg+xml" href="/brand/favicon-home.svg" />
-    <link rel="preload" as="image" href="/brand/cd-01-about.webp" />
+    {albums.map(a => <link rel="preload" as="image" href={a.cover} />)}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <title>{title}</title>
   </head>
   <body>
-    <a class="skip" href="#stage">{ui.skip}</a>
+    <a class="skip" href="#gallery">{ui.skip}</a>
+    <div class="page-bg" aria-hidden="true"></div>
 
-    <div class="stage-shell" id="top" style={`--glow: ${albums[0].glow}`}>
-      <div class="stage-bg" aria-hidden="true"></div>
-      <div class="launch-beam" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href={isEn ? '/en/' : '/'}>
+        <img src="/brand/lihua-mascot-avatar.webp" alt="狸花猫头像" width="36" height="36" />
+        <span class="brand-text">
+          <strong>EchoHome</strong>
+          <small>{ui.headerTag}</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="lang-btn lang-switch-link" id="lang-toggle" href={pageLang === 'zh' ? '/en/' : '/'} hreflang={pageLang === 'zh' ? 'en' : 'zh-CN'} lang={pageLang === 'zh' ? 'en' : 'zh-CN'} aria-label={pageLang === 'zh' ? 'Switch to English version' : '切换到中文版本'}>
+          <span class="lang-zh">中</span><span class="lang-sep">/</span><span class="lang-en">EN</span>
+        </a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label={isEn ? 'Toggle color theme' : '切换明暗主题'}>
+          <span class="theme-sun" aria-hidden="true">☀</span><span class="theme-moon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </header>
 
-      <main class="stage" id="stage" aria-label={ui.stageLabel}>
-        <h1 class="sr-only">{srH1}</h1>
-        <div class="stage-meta" aria-hidden="true">
-          <span id="mode-label">WEBGL 3D JEWEL CASE // SEALED</span>
-          <span>THREE.JS · 1:1 PHYSICAL EDITION</span>
-        </div>
+    <main class="gallery-page" id="gallery" aria-label={ui.shelfLabel}>
+      <section class="hero">
+        <p class="eyebrow">{ui.eyebrow}</p>
+        <h1>{ui.heading}</h1>
+        <p class="subtitle">{ui.subtitle}</p>
+      </section>
 
-        <div class="webgl-stage" id="webgl-stage">
-          <canvas id="cd-canvas" aria-label={ui.canvasLabel}></canvas>
-        </div>
+      <section class="cd-grid" aria-label={ui.shelfLabel}>
+        {albums.map((album, i) => (
+          <a
+            class="cd-card"
+            href={album.href}
+            target={album.external ? '_blank' : undefined}
+            rel={album.external ? 'noopener noreferrer' : undefined}
+            style={`--card-glow: ${album.glow}; --delay: ${i * 75}ms`}
+            data-cd-id={album.id}
+          >
+            <div class="jewel-case">
+              <div class="case-spine" aria-hidden="true"></div>
+              <div class="case-hinge case-hinge-top" aria-hidden="true"></div>
+              <div class="case-hinge case-hinge-bottom" aria-hidden="true"></div>
 
-        <div class="fallback-shelf" id="fallback-shelf" hidden>
-          {albums.map((album, i) => (
-            <button type="button" class="fallback-card" data-fb-index={i} aria-label={album.zh}>
-              <img src={album.cover} alt={album.alt} width="360" height="360" loading={i < 3 ? 'eager' : 'lazy'} />
-              <span><small>{album.no} · {album.en}</small><strong data-zh={album.zh} data-en={album.enName}>{album.zh}</strong></span>
-            </button>
-          ))}
-        </div>
-
-
-        <div class="sideb-layer" id="sideb-layer">
-          {albums.filter(a => a.action === 'flip').map(album => {
-            const i = Number(album.no) - 1;
-            return (
-              <section class="card-back sideb-panel" data-sideb={i} aria-hidden="true" aria-label={album.zh}>
-                <header class="back-head">
-                  <div>
-                    <p class="back-kicker">SIDE B · DISC {album.no} / 05</p>
-                    <h2><span data-zh={album.zh} data-en={album.enName}>{album.zh}</span> <small>{album.en}</small></h2>
+              <div class="disc-peek" aria-hidden="true">
+                <div class="disc-surface">
+                  <div class="disc-label">
+                    <span>ECHO</span>
+                    <b>{album.no}</b>
                   </div>
-                  <button class="flip-back-btn" type="button" data-flip-back data-zh="↺ 翻回" data-en="↺ Back">↺ 翻回</button>
-                </header>
-
-                <div class="back-scroll">
-                  {album.id === 'about' && (
-                    <div class="liner-notes">
-                      <div class="liner-intro">
-                        <img src="/brand/lihua-mascot-avatar.webp" width="60" height="60" alt="汪多多是只猫头像" />
-                        <div>
-                          <h3><span>汪多多是只猫</span> <span class="sub-name">/ EchoHaoRan</span></h3>
-                          <p data-zh="把复杂的技术折腾，变成下一次能直接复用的路径。" data-en="Turning messy tech tinkering into reusable paths.">把复杂的技术折腾，变成下一次能直接复用的路径。</p>
-                        </div>
-                      </div>
-                      <p data-zh="平时折腾 Linux 服务器、虚拟化、本地大模型和各类 AI Agent，用「AI 喵实验室」账号记录过程、做成视频和教程。我更在意教程能不能在读者机器上跑通：版本写清、命令可复现、失败有排查路径。" data-en="I tinker with Linux servers, virtualization, local LLMs and AI agents, sharing tutorials under AI Cat Lab. I care that commands actually run on your machine: clear versions, reproducible steps and real debugging paths.">平时折腾 Linux 服务器、虚拟化、本地大模型和各类 AI Agent，用「AI 喵实验室」账号记录过程、做成视频和教程。我更在意教程能不能在读者机器上跑通：版本写清、命令可复现、失败有排查路径。</p>
-                      <p data-zh="能开源的工具放到 GitHub，能共享的提示词放进广场；时间不够时，也通过付费代部署与咨询把问题真正解决掉。" data-en="Tools go to GitHub, prompts go to the plaza, and when you are short on time, paid deployment and consulting get it done.">能开源的工具放到 GitHub，能共享的提示词放进广场；时间不够时，也通过付费代部署与咨询把问题真正解决掉。</p>
-                      <ul class="skill-tags">{skills.map(s => <li data-zh={s.zh} data-en={s.en}>{s.zh}</li>)}</ul>
-                      <div class="liner-quote" data-zh="“代码开源，经验公开；把踩过的坑写成你能直接抄的作业。”" data-en="“Open-source code, share lessons — homework you can copy.”">“代码开源，经验公开；把踩过的坑写成你能直接抄的作业。”</div>
-                      <div class="back-cta-row">
-                        <a class="solid-btn" href="https://blog.echohaoran.top/?utm_source=echohome" data-zh="去博客 →" data-en="Blog →">去博客 →</a>
-                        <button class="ghost-btn" type="button" data-open-plaza data-zh="EchoNote" data-en="EchoNote →">EchoNote</button>
-                      </div>
-                    </div>
-                  )}
-
-                  {album.id === 'contact' && (
-                    <div class="back-contact">
-                      <h4 class="back-label" data-zh="EMAIL / 三组邮箱（点击直接发信）" data-en="EMAIL / Click to write">EMAIL / 三组邮箱（点击直接发信）</h4>
-                      <div class="email-rows">
-                        {emails.map(e => (
-                          <a class="email-row" href={`mailto:${e.address}`}>
-                            <small data-zh={e.zh} data-en={e.en}>{e.zh}</small>
-                            <strong>{e.address}</strong>
-                            <b aria-hidden="true">↗</b>
-                          </a>
-                        ))}
-                      </div>
-                      <h4 class="back-label" data-zh="友链 · 我的站点与媒体" data-en="Links · Sites & Media">友链 · 我的站点与媒体</h4>
-                      <div class="channel-grid back-links-grid">
-                        {friendLinks.map(link => link.href ? (
-                          <a class="channel-item link-chip" href={link.href} target="_blank" rel="noopener noreferrer" title={link.noteZh}>
-                            <img src={`/project-icons/${link.icon}`} width="18" height="18" alt="" loading="lazy" />
-                            <strong data-zh={link.zh} data-en={link.en}>{link.zh}</strong>
-                            <b aria-hidden="true">↗</b>
-                          </a>
-                        ) : (
-                          <button class="channel-item link-chip" type="button" popovertarget={link.qr} title={link.noteZh}>
-                            <img src={`/project-icons/${link.icon}`} width="18" height="18" alt="" loading="lazy" />
-                            <strong data-zh={link.zh} data-en={link.en}>{link.zh}</strong>
-                            <b aria-hidden="true">＋</b>
-                          </button>
-                        ))}
-                      </div>
-                      <div class="qr-inline compact-qr">
-                        <button type="button" class="qr-chip" popovertarget="wechat-public">
-                          <img src="/footer-assets/wechat-public.png" alt="微信公众号二维码" width="72" height="72" loading="lazy" />
-                          <span data-zh="公众号 · 大图" data-en="WeChat · QR">公众号 · 大图</span>
-                        </button>
-                        <button type="button" class="qr-chip" popovertarget="qq-group">
-                          <img src="/footer-assets/qq-group.png" alt="QQ 群二维码" width="72" height="72" loading="lazy" />
-                          <span data-zh="QQ 群 · 大图" data-en="QQ Group · QR">QQ 群 · 大图</span>
-                        </button>
-                        <p class="qr-tip" data-zh="微信与小红书搜「AI 喵实验室」，商务合作优先邮件 whr2211204@outlook.com。" data-en="Search AI Cat Lab on WeChat / Xiaohongshu. Business: whr2211204@outlook.com.">微信与小红书搜「AI 喵实验室」，商务合作优先邮件 whr2211204@outlook.com。</p>
-                      </div>
-                    </div>
-                  )}
-
-                  {album.id === 'projects' && (
-                    <div class="tracklist">
-                      {tracks.map(t => (
-                        <a class="track-row" href={t.href} target={t.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
-                          <span class="track-no">{t.no}</span>
-                          <span class="track-info">
-                            <strong data-zh={t.name || t.nameZh} data-en={t.name || t.nameEn}>{t.name || t.nameZh}</strong>
-                            <small data-zh={t.descZh} data-en={t.descEn}>{t.descZh}</small>
-                          </span>
-                          <span class="track-link">↗</span>
-                        </a>
-                      ))}
-                    </div>
-                  )}
                 </div>
+              </div>
 
-                <div class="back-mini-foot"><span data-zh="ESC / 点击空白处翻回封面" data-en="ESC / Click outside to close">ESC / 点击空白处翻回封面</span></div>
-              </section>
-            );
-          })}
-        </div>
+              <div class="booklet">
+                <img src={album.cover} alt={album.alt} width="1024" height="1024" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+                <div class="booklet-shade" aria-hidden="true"></div>
+                <div class="booklet-top">
+                  <span class="booklet-tag">{isEn ? album.tagEn : album.tagZh}</span>
+                  <span class="booklet-vol">VOL.{album.no}</span>
+                </div>
+                <div class="booklet-bottom" aria-hidden="true">
+                  <span>1:1 ACRYLIC EDITION</span>
+                  <span>●</span>
+                </div>
+              </div>
 
-        <div class="launch-status" id="launch-status" role="status" hidden>
-          <div class="launch-copy">
-            <strong id="launch-title">ENTERING BLOG</strong>
-            <small id="launch-url">blog.echohaoran.top</small>
+              <div class="case-glare" aria-hidden="true"></div>
+              <div class="case-rim" aria-hidden="true"></div>
+            </div>
+
+            <div class="cd-caption">
+              <div class="caption-title-row">
+                <h2>{isEn ? album.nameEn : album.nameZh}</h2>
+                <span class="caption-arrow" aria-hidden="true">{album.external ? '↗' : '↓'}</span>
+              </div>
+              <p class="caption-desc">{isEn ? album.descEn : album.descZh}</p>
+            </div>
+          </a>
+        ))}
+      </section>
+
+      <div class="info-panels">
+        <section class="info-panel" id="about" aria-labelledby="about-heading">
+          <div class="panel-head">
+            <p class="panel-kicker">{ui.profileKicker}</p>
+            <h2 id="about-heading">{ui.profileTitle}</h2>
           </div>
-          <div class="launch-bar"><span id="launch-bar-fill"></span></div>
-          <button class="launch-cancel" id="launch-cancel" type="button" data-zh="取消" data-en="Cancel">取消</button>
-        </div>
-
-        <button class="side-arrow prev" id="prev-btn" type="button" aria-label="上一张专辑 / Previous">←</button>
-        <button class="side-arrow next" id="next-btn" type="button" aria-label="下一张专辑 / Next">→</button>
-      </main>
-
-      <footer class="stage-footer">
-        <div class="transport" aria-label="唱片轨选择">
-          <button class="t-btn" type="button" id="footer-prev" aria-label="上一张">PREV</button>
-          <div class="track-rail">
-            {albums.map((album, i) => (
-              <button type="button" class:list={['rail-item', { 'is-active': i === 0 }]} data-go={i} aria-current={i === 0 ? 'true' : undefined}>
-                <img src={album.cover} alt="" width="40" height="40" loading="lazy" />
-                <span>{album.no}</span>
-                <em data-zh={album.shortZh} data-en={album.shortEn}>{album.shortZh}</em>
-              </button>
-            ))}
-            <div class="rail-progress" aria-hidden="true"><span id="rail-bar" style="width: 20%"></span></div>
+          <div class="about-body">
+            <img src="/brand/lihua-mascot-avatar.webp" alt="狸花猫头像" width="64" height="64" loading="lazy" />
+            <p>{ui.profileBio}</p>
           </div>
-          <button class="t-btn" type="button" id="footer-next" aria-label="下一张">NEXT</button>
-        </div>
-        <div class="footer-line">
-          <p class="hint" id="stage-hint"></p>
-          <div class="footer-controls">
-            <span class="track-counter" aria-live="polite">DISC <b id="track-current">01</b> <i>/</i> 05</span>
-            <button class="friend-link-btn" id="friend-link-btn" type="button" data-zh="友链" data-en="Links">友链</button>
-            <a class="lang-btn lang-switch-link" id="lang-toggle" href={pageLang === 'zh' ? '/en/' : '/'} hreflang={pageLang === 'zh' ? 'en' : 'zh-CN'} lang={pageLang === 'zh' ? 'en' : 'zh-CN'} aria-label={pageLang === 'zh' ? 'Switch to English version' : '切换到中文版本'}>
-              <span class="lang-zh">中</span><span class="lang-sep">/</span><span class="lang-en">EN</span>
-            </a>
-            <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换明暗主题 / Toggle theme">
-              <span class="theme-sun" aria-hidden="true">☀</span><span class="theme-moon" aria-hidden="true">☾</span>
-            </button>
-            <button class="motion-btn" id="motion-toggle" type="button" aria-pressed="false" aria-label="暂停动效 / Pause motion">
-              <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            </button>
+        </section>
+
+        <section class="info-panel" id="contact" aria-labelledby="contact-heading">
+          <div class="panel-head">
+            <p class="panel-kicker">{ui.contactKicker}</p>
+            <h2 id="contact-heading">{ui.contactTitle}</h2>
+            <p class="panel-desc">{ui.contactDesc}</p>
           </div>
-        </div>
-      </footer>
-    </div>
+          <div class="contact-columns">
+            <div class="email-list">
+              {emails.map(e => (
+                <a class="email-item" href={`mailto:${e.address}`}>
+                  <small>{isEn ? e.en : e.zh}</small>
+                  <strong>{e.address}</strong>
+                  <span class="email-note">{isEn ? e.noteEn : e.noteZh}</span>
+                </a>
+              ))}
+            </div>
+            <div class="channel-side">
+              <div class="channel-links">
+                {contactLinks.map(l => (
+                  <a href={l.href} target="_blank" rel="noopener noreferrer">{isEn ? l.en : l.zh} <span aria-hidden="true">↗</span></a>
+                ))}
+              </div>
+              <div class="qr-row">
+                <button type="button" class="qr-btn" popovertarget="wechat-public">
+                  <img src="/footer-assets/wechat-public.png" alt={ui.qrWechat} width="56" height="56" loading="lazy" />
+                  <span>{ui.qrWechat}</span>
+                </button>
+                <button type="button" class="qr-btn" popovertarget="qq-group">
+                  <img src="/footer-assets/qq-group.png" alt={ui.qrQq} width="56" height="56" loading="lazy" />
+                  <span>{ui.qrQq}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>{ui.footerNote}</p>
+      <div class="footer-links">
+        <a href={blogHomeUrl} target="_blank" rel="noopener noreferrer">{isEn ? 'EchoBlog · Tech Blog' : 'EchoBlog · 技术实测博客'}</a>
+        <a href={noteHomeUrl} target="_blank" rel="noopener noreferrer">{isEn ? 'EchoNote · AI Encyclopedia' : 'EchoNote · AI 百科全书'}</a>
+      </div>
+    </footer>
 
     <QrDisclosure id="wechat-public" label="微信公众号" />
     <QrDisclosure id="qq-group" label="QQ 群" />
 
-    <script>
-      import '../scripts/home.js';
+    <script is:inline>
+      (function () {
+        var themeBtn = document.getElementById('theme-toggle');
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        function syncThemeMeta() {
+          var isLight = document.documentElement.dataset.theme === 'light';
+          if (metaTheme) metaTheme.setAttribute('content', isLight ? '#eef1f6' : '#121317');
+        }
+        syncThemeMeta();
+        themeBtn && themeBtn.addEventListener('click', function () {
+          var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+          document.documentElement.dataset.theme = next;
+          try { localStorage.setItem('echo_theme', next); } catch (e) {}
+          syncThemeMeta();
+        });
+      })();
     </script>
   </body>
 </html>
